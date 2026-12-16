@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Event map on your phone</title>
+<meta name="claude:search" content="Phone version of an illustrated event booth map in English and Chinese. Visitors choose where they are and which booth they want, and see a dotted walking route, booth details and a list of all booths. Pastel poster look with a flowering tree. Also called a mobile venue map or wayfinding page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#A9E2FA">
+<link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="map.css">
+<style>
+html{background:#EFC9E2;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;color:var(--ink);font:500 17px/1.45 MapBody,MapBodySC,"PingFang SC","Noto Sans SC",sans-serif;background:linear-gradient(180deg,#A9E2FA 0,#DCD0F0 330px,#F4C3E2 1100px,#F5CDBE 100%);overflow-x:hidden}
+button,select{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+header{position:relative;max-width:560px;margin:auto}
+header img{display:block;width:100%;height:min(48vw,270px);object-fit:cover;object-position:50% 42%;-webkit-mask:linear-gradient(#000 88%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 88%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+main{max-width:980px;margin:auto;padding:0 0 110px}
+h1,h2{margin:0;font-family:MapDisplay,MapSerifSC,serif;font-weight:400;color:var(--plum);line-height:1.1}:lang(zh) h1,:lang(zh) h2{font-weight:900}
+.box{margin:0 16px;background:#FFFAF3;border:3px solid var(--ink);border-radius:6px;box-shadow:0 6px 0 var(--plum)}
+#trip{padding:10px;position:relative}
+#two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#two button{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:8px;align-items:center;min-height:64px;padding:6px 8px;text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:6px;font:700 18px/1.1 MapCond,MapCondSC,sans-serif}
+#two button[aria-pressed=true]{background:#FFE08A;box-shadow:0 0 0 3px var(--hot)}
+#two svg{width:26px;height:34px;grid-row:1/3}#two small{font-size:15px;color:#6B4B7A;align-self:end}#two span{align-self:start;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#say{margin:10px 2px 2px;font:700 20px/1.2 MapCond,MapCondSC,sans-serif;color:#B3184F}#gps{margin-top:10px;width:100%}
+.bt{min-height:48px;padding:8px 16px;background:#FFD35C;border:3px solid var(--ink);border-radius:6px;box-shadow:0 4px 0 var(--plum);font:700 19px/1.1 MapCond,MapCondSC,sans-serif}.bt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--plum)}
+.hot{background:var(--hot);color:#fff}
+#mapbox{position:relative;margin:18px 0 22px}
+#scr{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:4px 0 10px}
+#map{display:block;height:auto}
+#tools{display:flex;gap:10px;margin:4px 16px 0}#arr{flex:1}#tools .bt{min-height:52px}#sw{margin:0 16px 4px;font-size:14px;text-align:right}
+#next{margin:20px 16px 0}#next h2{font-size:23px;margin:0 0 10px}
+#chips{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}#chips button{min-height:52px;padding:6px 10px;border:2.5px solid var(--ink);border-radius:5px;box-shadow:0 3px 0 var(--plum);font:700 18px/1.1 MapCond,MapCondSC,sans-serif}
+#list em{font-style:normal;color:#1F6B57;display:block;font-size:15px}
+#card{padding:14px;margin-bottom:24px}
+#pic{height:170px;border:3px solid var(--ink);border-radius:4px;overflow:hidden}#pic svg{display:block;width:100%;height:100%}
+#zn .chip{font-size:17px;padding:4px 10px;margin-top:14px}#zn:empty,#sub:empty{display:none}#zn:not(:empty)+h2{margin-top:8px!important}
+#sub{margin:0 0 8px;font:700 19px/1.25 MapCond,MapCondSC,sans-serif;color:#6B2A7A;display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}#sub .by{display:inline-flex;align-items:center;gap:6px}#sub img{height:34px}
+#list h3{grid-column:1/-1;margin:14px 0 0;padding:8px 12px 9px;border-radius:5px;color:#fff;font:700 20px/1.15 MapCond,MapCondSC,sans-serif}
+#card h2{font-size:32px;margin:14px 0 6px}#about{margin:0 0 14px}
+#fact{margin:0 0 16px;padding:10px 12px;background:#FFE9A8;border:2.500px solid var(--ink);border-radius:4px;font-size:16px}#know{font:700 19px/1.2 MapCond,MapCondSC,sans-serif;color:#B3184F}#ft{margin:2px 0 4px}#src{font-size:13px;color:#5F3A6C}
+#all{margin:0 16px}#all h2{font-size:27px;margin:0 0 12px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+#list button{display:grid;grid-template-rows:92px auto;gap:6px;padding:8px 8px 10px;border:3px solid var(--ink);border-radius:6px;box-shadow:0 4px 0 var(--plum);font:700 18px/1.1 MapCond,MapCondSC,sans-serif}#list button[aria-pressed=true]{outline:4px solid var(--hot)}
+#list svg{width:100%;height:92px}#list span{align-self:center}
+#out{margin:28px 16px 0;font-size:16px}#out a{display:inline-flex;align-items:center;margin-top:8px;text-decoration:none;color:inherit}
+#lang{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;width:236px;height:54px;padding:0;display:grid;grid-template-columns:1fr 1fr;background:#FFFAF3;border:3px solid var(--ink);border-radius:8px;box-shadow:0 5px 0 var(--plum);overflow:hidden;font:700 21px/1 MapCond,MapCondSC,sans-serif}
+#lang b{display:grid;place-items:center}#lang b.on{background:var(--hot);color:#fff}#lang b+b{border-left:3px solid var(--ink)}
+:focus-visible{outline:4px solid #7B3FE4;outline-offset:2px}
+#cal{padding:16px;margin-top:16px}#cal ol{padding-left:20px}#cal textarea{width:100%;height:150px;font:13px/1.4 monospace}#cal button{margin:0 8px 10px 0}
+</style></head><body>
+<header><img src="top.jpg" alt="Celebrating our roots, shaping our future. 31 December 2026 to 1 January 2027. Our Tampines Hub."></header>
+<main>
+ <section id="cal" class="box" hidden></section>
+ <section id="trip" class="box">
+  <div id="two">
+   <button id="bf" type="button"><svg viewBox="-32 -90 64 94" aria-hidden="true"><path d="M0,0C-9,-18 -31,-32 -31,-56a31 31 0 0 1 62 0C31,-32 9,-18 0,0Z" fill="#E5286B" stroke="#3B1046" stroke-width="5"/><circle cy="-56" r="13" fill="#FFF8EF"/></svg><small></small><span></span></button>
+   <button id="bt" type="button"><svg viewBox="-12 -90 64 94" aria-hidden="true"><path d="M-4,2V-86" stroke="#3B1046" stroke-width="8" stroke-linecap="round"/><path d="M0,-84H46L34,-63L46,-42H0Z" fill="#FFD35C" stroke="#3B1046" stroke-width="5" stroke-linejoin="round"/></svg><small></small><span></span></button>
+  </div>
+  <p id="say" role="status"></p><button id="gps" class="bt" type="button" hidden></button>
+ </section>
+ <section id="mapbox"><p id="sw"></p><div id="scr"><svg id="map" viewBox="8 0 1904 984"></svg></div>
+  <div id="tools"><button id="arr" class="bt hot" type="button" hidden></button><button id="zoom" class="bt" type="button"></button></div>
+  <div id="next"><h2 id="nh"></h2><div id="chips"></div></div></section>
+ <section id="card" class="box" hidden aria-live="polite"><div id="pic"></div><div id="zn"></div><h2 id="name"></h2><p id="sub"></p><p id="about"></p>
+  <div id="fact"><div id="know"></div><p id="ft"></p><div id="src"></div></div></section>
+ <section id="all"><h2 id="lh"></h2><div id="list"></div></section>
+ <section id="out"><div id="g1"></div><a id="g2" class="bt" href="https://www.google.com/maps/dir/?api=1&amp;destination=Our%20Tampines%20Hub%2C%20Singapore"></a></section>
+</main>
+<button id="lang" type="button"><b data-l="en">English</b><b data-l="zh" lang="zh-Hans">中文</b></button>
+<script src="settings.js"></script><script src="words.js"></script><script src="map.js"></script>
+<script>
+{
+let whole=false, watch=null, acc=0, gpsOn=false, mode='to', note='', fresh=false;
+const scr=$('#scr'), pic=id=>{const m=MAP[id],k=m.p||m.i[0],z={castle:1.02,foosball:1.3,wishcard:1.2,register:1.35,info:1.6,jenga:1.22,obstacle:1.36,gallery:1.3,quest:1.4,glitter:1.5,wc:1.5}[k]||1.5,by={foosball:165,gallery:170,wc:188,glitter:202}[k]||206;
+ return`<svg viewBox="0 0 400 230" aria-hidden="true"><g transform="translate(200 ${by}) scale(${z})" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</g></svg>`}, tint=id=>MAP[id].c?MAP[id].c[4]:MAP[id].s[3];
+/* address ending: #ketupat-zh (from the TV to a booth), #at-ketupat (I am at this booth), #at-ketupat-to-chess-en (from booth to booth), #pt-900-600-to-chess-en (from a tapped spot), #map-en (from the TV). No ending: ask where they are. */
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('visited')||'[]').filter(i=>MAP[i]))}catch(e){}
+const visit=i=>{seen.add(i);try{localStorage.setItem('visited',JSON.stringify([...seen]))}catch(e){}};
+function read(){let h=location.hash.slice(1).toLowerCase();const l=h.match(/-(en|zh)$/);if(l){lang=l[1];h=h.slice(0,-3)}
+ const m=h.match(/^at-([a-z]+)(?:-to-([a-z]+))?$/);if(m&&MAP[m[1]]){start=m[1];visit(start);open=MAP[m[2]]&&m[2]!==start?m[2]:null}else{const t=h.match(/^pt-(\d+)-(\d+)(?:-to-([a-z]+))?$/);if(t){start=[+t[1],+t[2]];open=MAP[t[3]]?t[3]:null}else{start='here';open=MAP[h]?h:null}}
+ gpsOn=false;mode=h?'to':'from';fresh=!h}
+function write(){if(fresh)return;try{history.replaceState(null,'','#'+(MAP[start]?'at-'+start+(open?'-to-'+open:''):Array.isArray(start)&&!gpsOn?'pt-'+start.map(Math.round).join('-')+(open?'-to-'+open:''):open||'map')+'-'+lang)}catch(e){}}
+function size(){const w=scr.clientWidth,h=Math.min(innerHeight*.56,470);$('#map').style.width=(whole?w:Math.max(w,h*1904/984))+'px'}
+function glide(x,ms){const a=scr.scrollLeft,t0=performance.now();if(matchMedia('(prefers-reduced-motion:reduce)').matches){scr.scrollLeft=x;return}cancelAnimationFrame(glide.id);const f=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-2*(1-k)*(1-k);scr.scrollLeft=a+(x-a)*e;if(k<1)glide.id=requestAnimationFrame(f)};glide.id=requestAnimationFrame(f)}
+for(const t of['touchstart','wheel','pointerdown'])scr.addEventListener(t,()=>cancelAnimationFrame(glide.id),{passive:true});
+const sx=x=>(x-8)/1904*$('#map').clientWidth-scr.clientWidth/2;
+/* start at "I am at", then slide along the route to the booth */
+function view(){clearTimeout(view.t);if(whole)return;const n=mark(),s=startPoint();if(open&&n){scr.scrollLeft=sx(s[0]);clearTimeout(view.t);view.t=setTimeout(()=>open&&glide(sx(MAP[open].i[1]),Math.min(2600,900+n)),450)}else glide(sx(open?MAP[open].i[1]:s[0]),500)}
+function ask(){const P=PHONE[lang];$('#say').textContent=note||(mode==='from'?P.tapYou:open?P.ready:P.tapGo);$('#bf').setAttribute('aria-pressed',mode==='from');$('#bt').setAttribute('aria-pressed',mode==='to')}
+function paint(move){const T=SCREEN[lang],P=PHONE[lang];document.documentElement.lang=lang==='zh'?'zh-Hans':'en';
+ document.querySelectorAll('#lang b').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));$('#lang').setAttribute('aria-label',lang==='en'?'Change language to Chinese':'切换到英文');
+ $('#bf small').textContent=P.you;$('#bt small').textContent=P.go;$('#bf span').textContent=fresh?P.tapMap:start==='here'?P.big:gpsOn?P.me:Array.isArray(start)?P.spot:BOOTHS[start][lang].name;$('#bt span').textContent=open?BOOTHS[open][lang].name:P.tapMap;
+ $('#sw').textContent=P.swipe;$('#sw').hidden=whole;$('#lh').textContent=P.list;$('#zoom').textContent=whole?P.zoom:P.whole;$('#g1').textContent=P.getting;$('#g2').textContent=P.maps;$('#gps').textContent=P.gps;ask();
+ $('#card').hidden=!open;if(open){const b=BOOTHS[open][lang];$('#pic').style.background=tint(open);$('#pic').innerHTML=pic(open);$('#zn').innerHTML=zoneChip(open);$('#sub').innerHTML=subLine(open);$('#name').textContent=b.name;$('#about').textContent=b.about;$('#fact').hidden=!b.fact;if(b.fact){$('#know').textContent=T.know;$('#ft').textContent=b.fact;$('#src').textContent=T.source+b.src}}
+ $('#arr').textContent=P.arrived;$('#arr').hidden=!open;$('#next').hidden=!!open||fresh;if(!open){$('#nh').textContent=P.near;
+  const far=i=>dist(startPoint(),N[i]),play=ids.filter(i=>i!==start&&groupOf(i)!=='services'),left=play.filter(i=>!seen.has(i)),l=(left.length?left:play).sort((a,b)=>far(a)-far(b)).slice(0,4);
+  $('#chips').innerHTML=l.map(i=>`<button type="button" data-id="${i}" style="background:${tint(i)}">${esc(BOOTHS[i][lang].name)}</button>`).join('')}
+ $('#list').innerHTML=GROUPS.map(g=>`<h3 style="background:${ZONE[g]?ZONE[g].band:'#5A1A66'}">${esc(T.zones[g]||P[g])}</h3>`+ids.filter(i=>groupOf(i)===g).map(i=>`<button type="button" data-id="${i}" aria-pressed="${i===open}" style="background:${tint(i)}">${pic(i)}<span>${esc(BOOTHS[i][lang].name)}${seen.has(i)?`<em>✓ ${P.done}</em>`:''}</span></button>`).join('')).join('');
+ drawMap();if(gpsOn)$('#here').insertAdjacentHTML('afterbegin',`<circle r="${acc*45}" fill="#7B3FE4" opacity=".16" stroke="none"/>`);
+ $('#here').style.display=fresh?'none':'';document.querySelectorAll('.booth').forEach(g=>g.removeAttribute('tabindex'));size();write();if(move)view()}
+function say(t){note=t||'';ask()}
+function stop(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null}
+/* one tap: first where they are, then where they want to go */
+function pick(id,pt){note='';const P=PHONE[lang];
+ if(mode==='from'){stop();fresh=false;gpsOn=false;start=id||pt;if(id)visit(id);if(open===id)open=null;mode='to';paint(!!open);return true}
+ if(!id)return false;if(id===start){say(P.same);return false}fresh=false;open=id;paint(true);return true}
+const top=()=>$('#trip').scrollIntoView({behavior:'smooth',block:'start'});
+$('#bf').onclick=()=>{mode='from';note='';ask()};$('#bt').onclick=()=>{mode='to';note='';ask()};
+$('#map').addEventListener('click',e=>{const g=e.target.closest('.booth');if(g){pick(g.dataset.id);return}
+ const m=$('#map'),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.getScreenCTM().inverse());
+ if(mode==='from'){if($('#floor').isPointInFill(new DOMPoint(q.x,q.y)))pick(null,[q.x,q.y]);else say(PHONE[lang].outside)}});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mode='to';pick(b.dataset.id);top()}});
+$('#arr').onclick=()=>{stop();gpsOn=false;start=open;visit(start);open=null;mode='to';note='';paint(false);top()};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mode='to';pick(b.dataset.id);top()}});
+$('#zoom').onclick=()=>{whole=!whole;$('#sw').hidden=whole;$('#zoom').textContent=whole?PHONE[lang].zoom:PHONE[lang].whole;size();if(!whole)view()};
+$('#lang').onclick=()=>{lang=lang==='en'?'zh':'en';note='';paint(false)};
+addEventListener('hashchange',()=>{read();paint(true)});let iw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==iw){iw=innerWidth;size();view()}});
+
+/* ---------- GPS (only after it has been set up at the venue) ---------- */
+const G=SETTINGS.gps.filter(g=>N[g.at]);
+function toMap(lat,lng){const o=G[0],k=Math.cos(o.lat*Math.PI/180),q=g=>[(g.lng-o.lng)*111320*k,(g.lat-o.lat)*110574],[b,c]=[q(G[1]),q(G[2])],[x,y]=q({lat,lng}),d=b[0]*c[1]-b[1]*c[0],u=(x*c[1]-y*c[0])/d,v=(b[0]*y-b[1]*x)/d,[A,B,C]=G.map(g=>N[g.at]);
+ return[0,1].map(i=>A[i]+u*(B[i]-A[i])+v*(C[i]-A[i]))}
+if(G.length>2&&navigator.geolocation){$('#gps').hidden=false;$('#gps').onclick=()=>{stop();say(PHONE[lang].gpsWait);let tries=0;
+ watch=navigator.geolocation.watchPosition(p=>{const a=p.coords.accuracy,q=toMap(p.coords.latitude,p.coords.longitude),inside=q[0]>0&&q[0]<1920&&q[1]>0&&q[1]<990;
+  if(a>8||!inside){if(++tries>3){stop();mode='from';if(gpsOn){gpsOn=false;start='here';paint(true)}say(PHONE[lang].gpsBad)}return}
+  tries=0;acc=a;const first=!gpsOn;gpsOn=true;fresh=false;mode='to';start=q;paint(first);say(PHONE[lang].gpsOk+' '+Math.round(a)+' m')},x=>{if(x.code!==1&&++tries<4)return;stop();mode='from';say(x.code===1?PHONE[lang].gpsNo:PHONE[lang].gpsBad)},{enableHighAccuracy:true,maximumAge:2000,timeout:15000})}}
+/* staff page for setting up GPS: address ending in #calibrate */
+if(location.hash==='#calibrate'){const c=$('#cal'),S=['register','castle','obstacle'],got={};c.hidden=false;
+ c.innerHTML=`<h2>GPS set-up (staff)</h2><ol><li>Stand in front of a booth below and hold the phone still.</li><li>Tap its button and wait 20 seconds.</li><li>Do all three, then copy the text into <b>gps: [ ]</b> in settings.js.</li><li>If a reading is worse than 5 m, leave GPS off.</li></ol>${S.map(s=>`<button class="bt" type="button" data-s="${s}">${BOOTHS[s].en.name}</button>`).join('')}<p id="cs">No readings yet.</p><textarea id="ct" readonly aria-label="Text for settings.js"></textarea>`;
+ c.addEventListener('click',e=>{const s=e.target.dataset.s;if(!s)return;if(!navigator.geolocation){$('#cs').textContent='This browser has no GPS access.';return}const r=[];$('#cs').textContent='Reading… hold still.';
+  const w=navigator.geolocation.watchPosition(p=>{r.push(p.coords);$('#cs').textContent=`Reading… ${r.length}, accurate to about ${Math.round(p.coords.accuracy)} m`},x=>{$('#cs').textContent='No GPS reading: '+x.message},{enableHighAccuracy:true,maximumAge:0});
+  setTimeout(()=>{navigator.geolocation.clearWatch(w);if(!r.length)return;let W=0,a=0,b=0;for(const q of r){const k=1/q.accuracy**2;W+=k;a+=k*q.latitude;b+=k*q.longitude}const best=Math.min(...r.map(q=>q.accuracy));got[s]={at:s,lat:+(a/W).toFixed(7),lng:+(b/W).toFixed(7)};$('#cs').textContent=`${BOOTHS[s].en.name} saved. Best accuracy ${Math.round(best)} m.${best>5?' This is too rough for a hall this size.':''}`;$('#ct').value=Object.values(got).map(g=>`    { at:'${g.at}', lat:${g.lat}, lng:${g.lng} }`).join(',\n')},20000)})}
+
+const cal=location.hash==='#calibrate';read();paint(false);if(cal)try{history.replaceState(null,'','#calibrate')}catch(e){}
+whenFonts();requestAnimationFrame(()=>{scr.scrollLeft=sx(startPoint()[0]);view();if(open||start!=='here'||mode==='from')$('#trip').scrollIntoView({block:'start'})});
+/* keep a copy on the phone so the map still opens when the network is busy */
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body></html>
