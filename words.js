@@ -101,7 +101,7 @@ const BOOTHS = {
          fact:'“炮”吃子时，中间必须隔着另一枚棋子。', src:'国家文物局 (NHB) Roots.gov.sg' } },
   tree: {
     en:{ name:'Tampines Tree Quest', label:'Tampines\nTree Quest', about:'Play our game! Collect all 3 tree parts and grow our Tampines Tree.' },
-    zh:{ name:'Tampines Tree Quest', label:'Tampines\nTree Quest', about:'一起来玩游戏！集齐树的3个部分，让我们的淡滨尼大树茁壮成长。' } },
+    zh:{ name:'淡滨尼大树寻宝', label:'淡滨尼\n大树寻宝', about:'一起来玩游戏！集齐树的3个部分，让我们的淡滨尼大树茁壮成长。' } },
   chess: {
     en:{ name:'English Chess', label:'English\nChess', by:'sensetime', about:'Plan your moves, protect your king and challenge someone to a game.' },
     zh:{ name:'国际象棋', label:'国际象棋', by:'sensetime', about:'步步为营，保护国王，来对弈一局。' } },
