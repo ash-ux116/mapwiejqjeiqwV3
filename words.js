@@ -10,12 +10,12 @@ const SCREEN = {
   en: { title:'Event\nMap', hint:'Tap any booth to find out more', here:'You are here!', back:'Close',
         know:'Did you know?', 
         scan:'Scan for the map on your phone', scanTo:'Scan for the route on your phone', noqr:'Staff: add the phone website address in settings.js', source:'Source: ',
-        stage:'Stage', fire:'Fire escape', exit:['ServiceSG','exit'], corridor:'Corridor',
+        stage:'Stage', fire:'Fire escape', exit:['ServiceSG exit','NOT for','ESCAPE'], corridor:'Corridor',
         zones:{ heritage:'Heritage Discovery Village', roots:'Roots & Crafts Pavilion', wishes:'Our Wishes, Our Future', bloom:'Tomorrow in Bloom' }, by:'by ' },
   zh: { title:'活动\n地图', hint:'点一点摊位，了解更多', here:'您在这里！', back:'关闭',
         know:'您知道吗？', 
         scan:'扫一扫，把地图带着走', scanTo:'扫一扫，用手机看路线', noqr:'工作人员：请在 settings.js 填入手机网站地址', source:'资料来源：',
-        stage:'舞台', fire:'紧急出口', exit:['ServiceSG','出口'], corridor:'走廊',
+        stage:'舞台', fire:'紧急出口', exit:['ServiceSG 出口','非紧急','逃生出口'], corridor:'走廊',
         zones:{ heritage:'文化遗产探索村', roots:'寻根手艺馆', wishes:'我们的心愿，我们的未来', bloom:'明日绽放' }, by:'合作伙伴：' }
 };
 /* words used only on the phone page and the printed booth signs */

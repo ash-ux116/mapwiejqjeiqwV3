@@ -130,9 +130,12 @@ function drawMap(){
  <path d="M893,170H941C947,230 930,300 921,340H893ZM1241,170H1193C1187,230 1204,300 1213,340H1241Z" fill="#E5286B"/><path d="M910,172C915,230 908,290 904,338M926,172C931,230 920,290 914,338M1224,172C1219,230 1226,290 1230,338M1208,172C1203,230 1214,290 1220,338" stroke="#B3184F" fill="none"/>
  <path d="M885,160H1249V180C1219,196 1189,196 1158,180C1128,196 1098,196 1067,180C1037,196 1007,196 976,180C946,196 916,196 885,180Z" fill="#FF5B8E"/>
  <text class="n" x="1067" y="368" style="font-size:28px;fill:${INK}">${T.stage}</text></g>
- <!-- ServiceSG exit, greyed out -->
- <g stroke="#A9A2B0"><path d="M934,872H1032V956H934Z" fill="#E6E2E9"/><path d="M937,956H1029" stroke="#E6E2E9" stroke-width="10" stroke-linecap="butt"/><rect x="927" y="884" width="112" height="60" rx="4" fill="#CFCAD4"/></g>
- <text class="n" x="983" y="909" style="font-size:22px;fill:#716A7A">${T.exit[0]}</text><text class="n" x="983" y="933" style="font-size:22px;fill:#716A7A">${T.exit[1]}</text>
+ <!-- ServiceSG exit: greyed out, and marked as NOT an emergency exit -->
+ <g stroke="#A9A2B0"><path d="M934,872H1032V956H934Z" fill="#E6E2E9"/><path d="M937,956H1029" stroke="#E6E2E9" stroke-width="10" stroke-linecap="butt"/><rect x="927" y="782" width="112" height="166" rx="5" fill="#E2DEE6"/></g>
+ <g transform="translate(983 819)"><circle r="27" fill="#fff" stroke="none"/><g stroke="#6E6776" stroke-width="5.500" fill="none"><circle cx="5" cy="-14" r="4.500" fill="#6E6776" stroke="none"/><path d="M1,-6L-4,5L5,9L3,18M-4,5L-8,12L-15,12M1,-6L-9,-5L-12,1M2,-5L8,2L14,0"/></g><circle r="27" fill="none" stroke="#C8102E" stroke-width="6.500"/><path d="M-19,-19L19,19" stroke="#C8102E" stroke-width="6.500"/></g>
+ <text class="n" x="983" y="870" style="font-size:19px;fill:#5E5767">${T.exit[0]}</text>
+ <path d="M927,880H1039V943a5 5 0 0 1 -5,5H932a5 5 0 0 1 -5,-5Z" fill="#C8102E" stroke="none"/>
+ <text class="w" x="983" y="908" style="font-size:${lang==='zh'?22:21}px">${T.exit[1]}</text><text class="w" x="983" y="933" style="font-size:${lang==='zh'?22:21}px">${T.exit[2]}</text>
  <!-- zones -->
  ${AREAS.map(([z,d])=>`<path d="${d}" fill="${ZONE[z].tint}" stroke="${ZONE[z].band}" stroke-width="6"/>`).join('')}
  <path d="M404,384H440M430,374L442,384L430,394" stroke="#2F5FB3" stroke-width="6" fill="none"/>
