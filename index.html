@@ -243,9 +243,14 @@ afterFonts=()=>{if(!$('#guide').hidden)miniTags()};
 
 const cal=location.hash==='#calibrate';read();paint(false);if(cal)try{history.replaceState(null,'','#calibrate')}catch(e){}
 whenFonts();requestAnimationFrame(()=>{scr.scrollLeft=sx(startPoint()[0]);view();if(open||start!=='here'||mode==='from')$('#trip').scrollIntoView({block:'start'});let been=cal;try{been=been||localStorage.getItem('map-guide')}catch(e){}
- const nav=(performance.getEntriesByType('navigation')[0]||{}).type;if(!been||(fromTV()&&!cal&&nav!=='reload'&&nav!=='back_forward'))guide(true)});
+ let nav=(performance.getEntriesByType('navigation')[0]||{}).type;try{if(sessionStorage.getItem('map-updated')){sessionStorage.removeItem('map-updated');nav='updated'}}catch(e){}
+ if(!been||(fromTV()&&!cal&&nav!=='reload'&&nav!=='back_forward'))guide(true)});
 /* keep a copy on the phone so the map still opens when the network is busy */
-if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ /* a newer version has just been saved: open it straight away, unless the visitor has already started tapping */
+ const had=navigator.serviceWorker.controller;let busy=false;addEventListener('pointerdown',()=>busy=true,{once:true,capture:true});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||busy)return;busy=true;try{sessionStorage.setItem('map-updated','1')}catch(e){return}location.reload()});
+ navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>
 </body></html>
