@@ -1,0 +1,28 @@
+TV MAP: COPY THIS FOLDER TO THE TV'S COMPUTER (no website needed)
+=================================================================
+Upload the phone map first, so you have its two web addresses.
+
+  1. Unzip and copy this whole folder to the computer connected to the touch-screen TV.
+  2. Open settings.js with Notepad (Windows) or TextEdit (Mac). Fill in your two phone addresses:
+        mainSite:   'https://YOURPROJECT.pages.dev/',            (Cloudflare)
+        backupSite: 'https://YOURNAME.github.io/event-map/',     (GitHub)
+     Save and close.
+  3. Open tv.html in Google Chrome. Press F11 for full screen (Mac: Control + Command + F).
+  4. Tap a booth and scan the QR code with your phone. The phone should open the same booth.
+  5. Turn off sleep, screen saver and automatic updates on that computer.
+  6. Copy the finished folder, with settings.js filled in, to a spare laptop and a USB stick.
+
+signs.html prints a QR sign for each booth. Printed codes always use the Cloudflare address
+and cannot switch later, so print only after that address is final.
+
+IF SOMETHING FAILS
+  Cloudflare is down       The TV changes its QR code to GitHub by itself, and back again when Cloudflare returns
+                           (the TV needs internet to notice).
+  No internet at the TV    The map still works. The QR code stays on the last site it used.
+  TV computer fails        Plug in the spare laptop and open tv.html.
+  No computer at all       Show backup-map-en.png or backup-map-zh.png from the USB stick.
+
+BEFORE THE EVENT
+  [ ] Booth owners check the wording   [ ] A Chinese reader checks the Chinese
+  [ ] Scan from where people will stand   [ ] Try an iPhone and an Android phone on mobile data
+  [ ] Turn off the TV computer's internet and check that the map still works

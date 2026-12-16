@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Celebrate Together event map</title>
+<meta name="claude:search" content="Interactive touch-screen map of event booths for a TV, in English and Chinese. Visitors tap an illustrated booth to see what it offers, a dotted route from a You are here pin and a QR code that opens the same booth on a phone. Pastel poster look with a flowering tree, orchids and hanging wish tags. Also called a booth directory, venue map or wayfinding kiosk.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts/tv.css"><link rel="stylesheet" href="map.css">
+<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#E9CFE4;background-image:linear-gradient(100deg,#A9E2FA,#E6C6E6 45%,#F4B4DE 75%,#F3C8B8);color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#tv{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font:500 32px/1.35 MapBody,MapBodySC,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+#bg{position:absolute;inset:0;width:1920px;height:1080px}
+.orc{position:absolute;bottom:0;pointer-events:none}
+#title{position:absolute;left:466px;top:84px;margin:0;font:400 68px/1.04 MapDisplay,MapSerifSC,serif;color:#FFF4F8;white-space:pre;
+ text-shadow:2px 0 0 var(--plum),-2px 0 0 var(--plum),0 2px 0 var(--plum),0 -2px 0 var(--plum),2px 2px 0 var(--plum),3px 3px 0 var(--plum),4px 4px 0 var(--plum),5px 5px 0 var(--plum),6px 6px 0 var(--plum),7px 7px 0 var(--plum)}
+.zh #title{font-size:84px;font-weight:900}
+#hint{position:absolute;left:356px;bottom:20px;width:600px;height:78px;display:flex;align-items:center;justify-content:center;gap:18px;background:#FFD35C;border:5px solid var(--ink);border-radius:10px;box-shadow:0 8px 0 var(--plum);font:700 37px/1 MapCond,MapCondSC,sans-serif;white-space:nowrap}
+#hint svg{width:46px;height:58px;flex:none;overflow:visible}
+#qr{position:absolute;left:1462px;top:14px;width:434px;height:214px;display:flex;align-items:center;gap:16px;padding:6px 16px 6px 6px;background:#FFFAF3;border:5px solid var(--ink);border-radius:8px;box-shadow:0 8px 0 var(--plum)}
+#code{width:192px;height:192px;flex:none}#code svg,#code2 svg{display:block;width:100%;height:100%}[hidden]{display:none!important}
+#qt{font:700 34px/1.12 MapCond,MapCondSC,sans-serif}
+#wrap{position:absolute;inset:0}
+#map{display:block;width:1920px;height:1080px;overflow:visible}
+.keys .booth:focus .mat{stroke:var(--hot);stroke-width:10}
+#lang{position:absolute;left:996px;bottom:20px;width:480px;height:78px;padding:0;display:grid;grid-template-columns:1fr 1fr;background:#FFFAF3;border:5px solid var(--ink);border-radius:10px;box-shadow:0 8px 0 var(--plum);overflow:hidden;font:700 36px/1 MapCond,MapCondSC,sans-serif}
+#lang b{display:grid;place-items:center;font-weight:700;transition:background .2s}#lang b.on{background:var(--hot);color:#fff}#lang b+b{border-left:5px solid var(--ink)}
+#lang:active{transform:translateY(5px);box-shadow:0 3px 0 var(--plum)}
+.keys #lang:focus,.keys #back:focus{outline:7px solid #FFD35C;outline-offset:3px}
+#lang:focus,#back:focus{outline:none}
+/* booth pop-up, shaped like a wish tag */
+#pop{position:absolute;left:768px;top:12px;width:1128px;height:430px;visibility:hidden}
+#pop.low{left:400px;top:510px}
+.open #pop{visibility:visible;animation:pop .5s cubic-bezier(.2,1.3,.4,1)}
+#pop>svg{position:absolute;inset:0;width:1128px;height:430px;overflow:visible}
+#in{position:absolute;inset:24px 24px 24px 84px;display:grid;grid-template-columns:232px minmax(0,1fr) 218px;gap:22px}
+#pic{border:4px solid var(--ink);border-radius:6px;overflow:hidden}#pic svg{display:block;width:100%;height:100%}
+#tx{display:flex;flex-direction:column;justify-content:center}
+#name{margin:0 0 8px;font:400 50px/1.02 MapDisplay,MapSerifSC,serif;color:var(--plum);text-wrap:balance}.zh #name{font-weight:900;font-size:46px;line-height:1.15}
+#about{margin:0;font-size:29px;line-height:1.28}.plain #about{font-size:36px}.plain #name{margin-bottom:14px}
+#fact{margin-top:14px;padding:9px 16px 10px;background:#FFE9A8;border:3px solid var(--ink);border-radius:6px;font-size:23px;line-height:1.24}
+#know{font:700 25px/1.2 MapCond,MapCondSC,sans-serif;color:#B3184F}#ft{margin:0 0 3px}#src{font-size:17px;color:#5F3A6C}
+#side{display:flex;flex-direction:column;justify-content:space-between}
+#back{height:74px;flex:none;background:var(--hot);color:#fff;border:5px solid var(--ink);border-radius:10px;box-shadow:0 6px 0 var(--plum);font:700 36px/1 MapCond,MapCondSC,sans-serif;display:flex;align-items:center;justify-content:center;gap:14px}#back svg{width:26px;height:26px}
+#back:active{transform:translateY(4px);box-shadow:0 2px 0 var(--plum)}
+#code2{width:218px;height:218px;border:4px solid var(--ink);border-radius:6px;overflow:hidden}#qt2{font:700 26px/1.1 MapCond,MapCondSC,sans-serif;text-align:center}
+@keyframes pop{0%{transform:scale(.15);opacity:0}35%{opacity:1}100%{transform:none}}
+</style></head><body>
+<main id="tv">
+ <img id="bg" alt="Celebrating our roots, shaping our future. 31 December 2026 to 1 January 2027. Our Tampines Hub." src="art/bg.jpg">
+ <h1 id="title">Event Map</h1>
+ <div id="hint"><svg viewBox="-16 -20 36 46" aria-hidden="true"><g fill="#fff" stroke="#3B1046" stroke-width="2.4" stroke-linejoin="round" id="hh"></g></svg><span></span></div>
+ <div id="qr"><div id="code"></div><div id="qt"></div></div>
+ <div id="wrap"><svg id="map" viewBox="0 0 1920 1080"></svg></div>
+ <img class="orc" alt="" style="left:0;width:84px" src="art/orl.png"><img class="orc" alt="" style="right:0;width:112px" src="art/orr.png">
+ <section id="pop" aria-live="polite">
+  <svg viewBox="0 0 1128 430" aria-hidden="true"><g stroke="#3B1046" stroke-width="5" stroke-linejoin="round"><path d="M64,3H1125V427H64L3,366V64Z" transform="translate(0 10)" fill="#5A1A66" stroke="#5A1A66"/><path d="M64,3H1125V427H64L3,366V64Z" fill="#FFFAF3"/><path d="M64,3H74V427H64L3,366V64Z" fill="#FFB7C0"/><circle cx="41" cy="215" r="17" fill="#C69AC8"/><path d="M41,215C14,196 -8,214 -34,190M41,215C16,222 -6,236 -30,222" fill="none" stroke="#6B2A7A"/></g></svg>
+  <div id="in"><div id="pic"></div><div id="tx"><h2 id="name"></h2><p id="about"></p><div id="fact"><div id="know"></div><p id="ft"></p><div id="src"></div></div></div>
+   <div id="side"><button id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3,3L21,21M21,3L3,21" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span></span></button><div id="code2"></div><div id="qt2"></div></div></div>
+ </section>
+ <button id="lang" type="button"><b data-l="en">English</b><b data-l="zh" lang="zh-Hans">中文</b></button>
+</main>
+<script src="settings.js"></script><script src="words.js"></script><script src="qr.js"></script><script src="map.js"></script>
+<script>
+function paint(){const T=SCREEN[lang];document.documentElement.lang=lang==='zh'?'zh-Hans':'en';document.body.className=lang+(open?' open':'');
+ $('#title').textContent=T.title;$('#hint span').textContent=T.hint;
+ document.querySelectorAll('#lang b').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ $('#lang').setAttribute('aria-label',lang==='en'?'Change language to Chinese':'切换到英文');
+ drawMap(); if(open) fill(); qr()}
+const LOW=['redeem','panels','wishing','obstacle']; // booths along the top: their pop-up opens at the bottom
+function fill(){const b=BOOTHS[open][lang],T=SCREEN[lang],m=MAP[open],k=m.p||m.i[0];
+ const z={castle:1.08,five:1.42,foosball:.86,wishcard:1.04,register:1.42,jenga:1.75,obstacle:1.55,panels:1.14,gift:1.6,soccer:1.65,photo:1.68,chess:1.65,xiangqi:1.6,badge:1.75,glitter:1.85}[k]||1.95,by={foosball:228,wishcard:262}[k]||(k==='panels'?240:292);
+ $('#pic').style.background=m.c?m.c[4]:m.s[3];$('#pic').innerHTML=`<svg viewBox="0 0 232 382" aria-hidden="true"><g transform="translate(116 ${by}) scale(${z})" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</g></svg>`;
+ $('#name').textContent=b.name;$('#about').textContent=b.about;$('#back span').textContent=T.back;
+ $('#fact').hidden=!b.fact;if(b.fact){$('#know').textContent=T.know;$('#ft').textContent=b.fact;$('#src').textContent=T.source+b.src}
+ const p=$('#pop'),low=LOW.includes(open);p.classList.toggle('low',low);p.classList.toggle('plain',!b.fact);p.style.transformOrigin=`${m.i[1]-(low?400:768)}px ${m.i[2]-(low?510:12)}px`}
+/* ---------- QR code: follows the booth on screen, and switches to the backup site if the main one stops answering ---------- */
+let site=0;
+function qr(){const T=SCREEN[lang],s=siteBase(),ok=!!s.length;$('#code').hidden=$('#code2').hidden=!ok;$('#qt').textContent=ok?T.scan:T.noqr;$('#qt2').textContent=ok?T.scanTo:'';if(!ok)return;
+ const c=qrSVG((s[site]||s[0])+'#'+(open||'map')+'-'+lang);$('#code').innerHTML=$('#code2').innerHTML=c}
+const alive=u=>new Promise(ok=>{const i=new Image(),t=setTimeout(()=>ok(false),8000);i.onload=()=>{clearTimeout(t);ok(true)};i.onerror=()=>{clearTimeout(t);ok(false)};i.src=u+'ok.png?'+Date.now()});
+async function check(){const s=siteBase();if(s.length<2)return;const up=await Promise.all(s.map(alive)),k=up.indexOf(true);if(k>=0&&k!==site){site=k;qr()}}
+setInterval(check,30000);check();
+function show(id){open=id;document.body.classList.add('open');fill();mark();qr();const c=$('#pop');c.style.animation='none';c.offsetWidth;c.style.animation=''}
+function home(){open=null;document.body.classList.remove('open');mark();qr()}
+function setLang(l){lang=l;const f=document.activeElement&&document.activeElement.id;paint();if(f&&$('#'+f))$('#'+f).focus({preventScroll:true})}
+
+/* ---------- touch, mouse, and TV remote / keyboard ---------- */
+$('#map').addEventListener('click',e=>{const g=e.target.closest('.booth');if(g)g.dataset.id===open?home():show(g.dataset.id);else if(open)home()});
+$('#back').onclick=()=>{const p=open;home();$('#b-'+p).focus({preventScroll:true})};
+$('#lang').onclick=()=>setLang(lang==='en'?'zh':'en');
+addEventListener('keydown',e=>{document.body.classList.add('keys');const a=document.activeElement;
+ if((e.key==='Enter'||e.key===' ')&&a.classList.contains('booth')){e.preventDefault();a.dataset.id===open?home():show(a.dataset.id)}
+ if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();if(open)$('#back').click()}
+ const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!v)return;e.preventDefault();
+ const els=[...document.querySelectorAll('.booth .mat, #lang'+(open?', #back':''))].map(x=>{const r=x.getBoundingClientRect();return[x.closest('.booth')||x,r.x+r.width/2,r.y+r.height/2]});
+ const cur=els.find(x=>x[0]===a);if(!cur){els[0][0].focus();return}
+ let best=null,bs=1e9;for(const x of els){if(x===cur)continue;const dx=x[1]-cur[1],dy=x[2]-cur[2],f=dx*v[0]+dy*v[1],s=Math.abs(dx*v[1])+Math.abs(dy*v[0]);if(f<=4)continue;const k=f+s*2.200;if(k<bs){bs=k;best=x[0]}}if(best)best.focus({preventScroll:true})});
+addEventListener('pointerdown',()=>document.body.classList.remove('keys'));
+for(const t of['pointerdown','pointermove','keydown'])addEventListener(t,()=>{last=Date.now()});
+for(const t of['contextmenu','dragstart','selectstart'])addEventListener(t,e=>e.preventDefault());
+
+/* ---------- when nobody is using it: go back to the start ---------- */
+let last=Date.now();
+setInterval(()=>{if(Date.now()-last>SETTINGS.resetAfterSeconds*1000&&(open||lang!==SETTINGS.startLanguage)){if(document.activeElement)document.activeElement.blur();open=null;lang=SETTINGS.startLanguage;paint()}},2000);
+
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);$('#tv').style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();paint();
+whenFonts();
+$('#hh').innerHTML=HAND;
+</script>
+</body></html>
