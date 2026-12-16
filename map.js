@@ -35,10 +35,10 @@ register:`${sh(44,8)}<rect x="-40" y="-112" width="80" height="108" rx="8" fill=
 glitter:`${sh(50,8)}<g transform="translate(0 -54)"><circle r="50" fill="#FFF8EF"/>${petals(8,48,'#F0588A','#B3184F')}<g transform="rotate(22.5)">${petals(8,36,'#FFB03A','#C76A10')}</g>${petals(8,25,'#5CC9C0','#1F7A7A')}<circle r="7" fill="#6A35B8"/><circle r="2.5" fill="#FFD35C" stroke="none"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${43*Math.cos((i+.5)*Math.PI/4)}" cy="${43*Math.sin((i+.5)*Math.PI/4)}" r="3.2" fill="#6A35B8" stroke="none"/>`).join('')}</g>${star(-48,-102,9,'#FFD35C')}${star(50,-98,11,'#FFD35C')}${star(54,-14,7,'#fff')}`,
 ketupat:`${sh(44,8)}<path d="M-6,-12C-16,4 -34,2 -46,-8C-34,-12 -22,-16 -12,-20ZM6,-12C14,6 34,4 48,-10C34,-12 22,-16 12,-20Z" fill="#FFD35C"/><path d="M0,-96C-4,-112 -18,-118 -32,-112C-24,-104 -12,-98 0,-92C8,-104 20,-112 36,-104C28,-96 14,-92 2,-90" fill="#E5286B"/><g transform="translate(0 -54) scale(1 1.04) rotate(45)"><rect x="-31" y="-31" width="62" height="62" rx="6" fill="#FFE28A"/>${[0,1,2,3].map(i=>[0,1,2,3].map(j=>(i+j)%2?`<rect x="${-31+i*15.5}" y="${-31+j*15.5}" width="15.5" height="15.5" fill="#F0588A" stroke="none"/>`:'').join('')).join('')}<path d="M-15.5,-31V31M0,-31V31M15.5,-31V31M-31,-15.5H31M-31,0H31M-31,15.5H31" stroke-width="2" fill="none"/><rect x="-31" y="-31" width="62" height="62" rx="6" fill="none"/></g>`,
 badge:`${sh(56,8)}<g transform="translate(25 -66)"><circle r="34" fill="#2F7FC1"/><circle r="26" fill="#FFF8EF" stroke-width="2"/>${petals(6,21,'#8FD8F7','#2F7FC1')}<circle r="5" fill="#FFD35C" stroke-width="2"/></g><g transform="translate(-23 -40)"><circle r="38" fill="#C8203F"/><circle r="30" fill="#FFF3D0" stroke-width="2"/>${petals(8,26,'#FF9DB8','#E5286B')}<g transform="rotate(22)">${petals(6,16,'#F0588A','#B3184F')}</g><circle r="4.5" fill="#FFD35C" stroke-width="2"/></g><g transform="translate(42 -14) rotate(52)"><path d="M-6,-34H6V14L0,27L-6,14Z" fill="#FFD35C"/><path d="M-6,14L0,27L6,14Z" fill="#FFE9C4"/><path d="M-2.5,21.5L0,27L2.5,21.5Z" fill="#E5286B"/></g>`,
-xiangqi:`${sh(62,8)}<path d="M-52,-34H52L66,-2H-66Z" fill="#E0A565"/><path d="M-66,-2H66V6H-66Z" fill="#B5713F"/><path d="M-44,-26H46M-50,-14H54M-26,-34L-33,-2M0,-34V-2M26,-34L33,-2" stroke-width="2" fill="none"/>${[[-27,-46,'#E5286B','帅'],[29,-42,INK,'将']].map(([x,y,c,t])=>`<g transform="translate(${x} ${y})"><circle cy="6" r="31" fill="#B5713F"/><circle r="31" fill="#FFE9C4"/><circle r="25" fill="none" stroke="${c}" stroke-width="2.500"/><text y="12.500" text-anchor="middle" font-family="MapSerifSC,serif" font-size="35" font-weight="900" fill="${c}" stroke="none">${t}</text></g>`).join('')}`,
-chess:`${sh(60,8)}<path d="M-50,-30H50L64,-2H-64Z" fill="#FFF8EF"/><path d="M-64,-2H64V6H-64Z" fill="#7B5AA6"/>${[0,2,4].map(i=>`<path d="M${-50+i*16.700},-30h16.700l${(-50+(i+1)*16.700)*.140},14h-${16.700*1.140}z" fill="#9A7CC4" stroke="none"/>`).join('')}${[1,3,5].map(i=>`<path d="M${(-50+i*16.700)*1.140},-16h${16.700*1.140}l${(-50+(i+1)*16.700)*.140},14h-${16.700*1.280}z" fill="#9A7CC4" stroke="none"/>`).join('')}<path d="M-50,-30H50L64,-2H-64Z" fill="none"/>
+xiangqi:`${sh(62,8)}${bot(2,-30,.8,'#8FD8F7','#58A9DB')}<path d="M-52,-34H52L66,-2H-66Z" fill="#E0A565"/><path d="M-66,-2H66V6H-66Z" fill="#B5713F"/><path d="M-44,-26H46M-50,-14H54M-26,-34L-33,-2M0,-34V-2M26,-34L33,-2" stroke-width="2" fill="none"/>${[[-34,-24,'#E5286B','帅'],[34,-22,INK,'将']].map(([x,y,c,t])=>`<g transform="translate(${x} ${y})"><g transform="scale(.78)"><circle cy="6" r="31" fill="#B5713F"/><circle r="31" fill="#FFE9C4"/><circle r="25" fill="none" stroke="${c}" stroke-width="2.500"/><text y="12.500" text-anchor="middle" font-family="MapSerifSC,serif" font-size="35" font-weight="900" fill="${c}" stroke="none">${t}</text></g></g>`).join('')}`,
+chess:`${sh(60,8)}${bot(30,-28,.74,'#FFD35C','#EFA63C')}<path d="M-50,-30H50L64,-2H-64Z" fill="#FFF8EF"/><path d="M-64,-2H64V6H-64Z" fill="#7B5AA6"/>${[0,2,4].map(i=>`<path d="M${-50+i*16.700},-30h16.700l${(-50+(i+1)*16.700)*.140},14h-${16.700*1.140}z" fill="#9A7CC4" stroke="none"/>`).join('')}${[1,3,5].map(i=>`<path d="M${(-50+i*16.700)*1.140},-16h${16.700*1.140}l${(-50+(i+1)*16.700)*.140},14h-${16.700*1.280}z" fill="#9A7CC4" stroke="none"/>`).join('')}<path d="M-50,-30H50L64,-2H-64Z" fill="none"/>
  <g transform="translate(-16 -8)"><path d="M-25,-16C-25,-44 -5,-48 -5,-62C-14,-60 -22,-52 -31,-54C-39,-57 -38,-66 -32,-72C-24,-80 -20,-92 -5,-99L-4,-111L7,-100C28,-92 35,-62 27,-16Z" fill="#8FD8F7"/><path d="M7,-100C28,-92 35,-62 27,-16H14C22,-56 18,-86 7,-100Z" fill="#58A9DB" stroke="none"/><path d="M-25,-16C-25,-44 -5,-48 -5,-62C-14,-60 -22,-52 -31,-54C-39,-57 -38,-66 -32,-72C-24,-80 -20,-92 -5,-99L-4,-111L7,-100C28,-92 35,-62 27,-16Z" fill="none"/><circle cx="-10" cy="-81" r="3.200" fill="${INK}" stroke="none"/><rect x="-31" y="-17" width="64" height="15" rx="6" fill="#58A9DB"/></g>
- <g transform="translate(38 -8)"><path d="M-12,-12C-5,-24 -6,-32 -6,-38H6C6,-32 5,-24 12,-12Z" fill="#FF7F8F"/><circle cy="-47" r="11.500" fill="#FF7F8F"/><rect x="-16" y="-13" width="32" height="12" rx="5" fill="#E5286B"/></g>`,
+ <g transform="translate(44 -2) scale(.62)"><path d="M-12,-12C-5,-24 -6,-32 -6,-38H6C6,-32 5,-24 12,-12Z" fill="#FF7F8F"/><circle cy="-47" r="11.5" fill="#FF7F8F"/><rect x="-16" y="-13" width="32" height="12" rx="5" fill="#E5286B"/></g>`,
 photo:`${sh(56,8)}<g transform="translate(26 -22) rotate(8)"><rect x="-27" y="-34" width="54" height="60" rx="3" fill="#fff"/><rect x="-21" y="-28" width="42" height="38" fill="#FFE3A3" stroke-width="2"/>${flower(0,-9,15,'#E5286B','#7B1440')}</g><g transform="translate(-10 -58)"><path d="M-20,-34h26l7,12h-40z" fill="#7B5AA6"/><rect x="-48" y="-25" width="92" height="60" rx="11" fill="#FF7F8F"/><path d="M-48,16H44V24a11 11 0 0 1 -11 11H-37a11 11 0 0 1 -11 -11z" fill="#E5286B" stroke="none"/><rect x="-48" y="-25" width="92" height="60" rx="11" fill="none"/><circle cx="-4" cy="6" r="24" fill="#FFF8EF"/><circle cx="-4" cy="6" r="16" fill="#4A1D6B"/><path d="M-13,2A11 11 0 0 1 -4,-5" stroke="#A8F0FF" stroke-width="4" fill="none"/><rect x="25" y="-17" width="12" height="9" rx="3" fill="#FFD35C" stroke-width="2.500"/></g>${star(44,-88,13,'#FFD35C')}${star(60,-66,7,'#fff')}${star(-58,-96,8,'#fff')}`
 };
 const HAND=`<path d="M-5,2V-13a4.500 4.500 0 0 1 9 0V-3l9,2.200q5.500,1.600 4.700,7l-1.600,8q-1,4.800 -6,4.800h-8q-3.500,0 -5.500,-3l-7.600,-10q-2.400,-3.600 .400,-5.400q2.600,-1.400 5.600,1.400z"/>`;
@@ -52,6 +52,7 @@ const AREAS=[ // where each zone is on the floor, and where its sign hangs
 ['heritage','M34,362H334V950H34Z',184,950],['heritage','M1314,264H1634V436H1314Z',1474,437],
 ['roots','M446,678H918V950H446Z',682,950],['wishes','M888,270H1292V436H888Z',1090,437],
 ['bloom','M712,106H874V374H756V584H450V416H712Z',603,585],['bloom','M1048,678H1712V950H1048Z',1380,950]];
+const ZW=[312,320,470,410,300,640]; // widest each zone sign may be
 const PINK='#FBCBDB', A='heritage', R='roots', W='wishes', B='bloom';
 const MAP={
 register:{c:[1738,790,138,150,PINK],i:['register',1801,890,.8],l:[1807,918],t:[1862,800],f:24},
@@ -68,9 +69,9 @@ ketupat:{z:R,c:[615,692,135,232],i:['ketupat',682,828,.96],l:[682,874],t:[735,70
 wishing:{z:W,c:[902,284,376,130],i:['wishing',1056,357,1],l:[1056,387],t:[1264,294],p:'wishcard'},
 obstacle:{z:B,c:[724,118,138,242],i:['obstacle',793,254,.95],l:[793,308],t:[846,128],f:26},
 soccer:{z:B,c:[462,428,282,136],i:['soccerwide',603,522,.94],l:[603,541],t:[728,438],p:'soccer'},
-xiangqi:{z:B,c:[1062,692,144,232],i:['xiangqi',1134,832,.98],l:[1134,886],t:[1190,702]},
+xiangqi:{z:B,c:[1062,692,144,232],i:['xiangqi',1134,826,.98],l:[1134,879],t:[1190,702],f:25},
 tree:{z:B,c:[1226,692,144,232],i:['quest',1298,838,1.04],l:[1298,886],t:[1354,702]},
-chess:{z:B,c:[1390,692,144,232],i:['chess',1462,842,.98],l:[1462,886],t:[1518,702]},
+chess:{z:B,c:[1390,692,144,232],i:['chess',1462,828,.98],l:[1462,879],t:[1518,702],f:25},
 photo:{z:B,c:[1554,692,144,232],i:['photo',1625,842,1.04],l:[1626,886],t:[1682,702],f:26},
 foosball:{c:[912,512,280,126,'#E9E1EF'],i:['foosball',1052,600,.94],l:[1052,620],t:[1176,522]}
 };
@@ -79,6 +80,7 @@ for(const m of Object.values(MAP)){if(m.z)(m.c||m.s).push(ZONE[m.z].mat)}
 const GROUPS=[A,R,W,B,'services','more'], groupOf=i=>MAP[i].z||(i==='foosball'?'more':'services');
 const FLOOR='M24,352H700V16H1440V250H1896V956H24Z';
 
+const LANGS=['en','zh','ms','ta'], htmlLang=l=>l==='zh'?'zh-Hans':l;
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 /* ---------- walking paths: points on the floor, and which ones connect ---------- */
 const HERE=[1786,600], Y=490, L=661;
@@ -120,9 +122,9 @@ function drawMap(){
  <path d="${FLOOR}" transform="translate(0 16)" fill="#5A1A66" stroke="#5A1A66" stroke-width="9"/>
  <path id="floor" d="${FLOOR}" fill="#FFFAF3" stroke="none"/><path d="${FLOOR}" fill="url(#tile)" stroke="none"/>
  <path d="M343,356H440V952H343Z" fill="#F1E8F5" stroke="none"/><path d="M343,358V950M440,358V950" stroke="#B9A2CC" stroke-dasharray="2 11" stroke-width="4"/>
- <text class="n" x="399" y="440" transform="rotate(-90 399 440)" style="font-size:25px">${T.corridor}</text>
+ <text class="n" x="399" y="440" transform="rotate(-90 399 440)" data-max="112" style="font-size:25px">${T.corridor}</text>
  <path d="M704,20H893V96H704ZM1241,20H1436V96H1241Z" fill="#E4F5EA" stroke="none"/><path d="M704,96H893M1241,96H1436" stroke="#B9A2CC" stroke-dasharray="2 11" stroke-width="4"/>
- ${[796,1341].map(x=>`<g transform="translate(${x} 57)"><rect x="-82" y="-22" width="164" height="44" rx="4" fill="#1F7A63" stroke-width="3"/><path d="M-58,10V-9M-66,-2L-58,-10L-50,-2" stroke="#fff" stroke-width="4.500" fill="none"/><text x="14" y="9" class="w" style="font-size:25px">${T.fire}</text></g>`).join('')}
+ ${[796,1341].map(x=>`<g transform="translate(${x} 57)"><rect x="-82" y="-22" width="164" height="44" rx="4" fill="#1F7A63" stroke-width="3"/><path d="M-58,10V-9M-66,-2L-58,-10L-50,-2" stroke="#fff" stroke-width="4.500" fill="none"/><text x="14" y="9" class="w" data-max="112" style="font-size:25px">${T.fire}</text></g>`).join('')}
  <path d="${FLOOR}" fill="none" stroke-width="9"/>
  <!-- stage --><g transform="translate(0 -159) scale(1 1.08)">
  <path d="M893,170H1241V340H893Z" fill="#6B2A7A"/>
@@ -133,15 +135,15 @@ function drawMap(){
  <!-- ServiceSG exit: greyed out, and marked as NOT an emergency exit -->
  <g stroke="#A9A2B0"><path d="M934,872H1032V956H934Z" fill="#E6E2E9"/><path d="M937,956H1029" stroke="#E6E2E9" stroke-width="10" stroke-linecap="butt"/><rect x="927" y="782" width="112" height="166" rx="5" fill="#E2DEE6"/></g>
  <g transform="translate(983 819)"><circle r="27" fill="#fff" stroke="none"/><g stroke="#6E6776" stroke-width="5.500" fill="none"><circle cx="5" cy="-14" r="4.500" fill="#6E6776" stroke="none"/><path d="M1,-6L-4,5L5,9L3,18M-4,5L-8,12L-15,12M1,-6L-9,-5L-12,1M2,-5L8,2L14,0"/></g><circle r="27" fill="none" stroke="#C8102E" stroke-width="6.500"/><path d="M-19,-19L19,19" stroke="#C8102E" stroke-width="6.500"/></g>
- <text class="n" x="983" y="870" style="font-size:19px;fill:#5E5767">${T.exit[0]}</text>
+ <text class="n" x="983" y="870" data-max="104" style="font-size:19px;fill:#5E5767">${T.exit[0]}</text>
  <path d="M927,880H1039V943a5 5 0 0 1 -5,5H932a5 5 0 0 1 -5,-5Z" fill="#C8102E" stroke="none"/>
- <text class="w" x="983" y="908" style="font-size:${lang==='zh'?22:21}px">${T.exit[1]}</text><text class="w" x="983" y="933" style="font-size:${lang==='zh'?22:21}px">${T.exit[2]}</text>
+ <text class="w" x="983" y="908" data-max="102" style="font-size:${lang==='zh'?22:21}px">${T.exit[1]}</text><text class="w" x="983" y="933" data-max="102" style="font-size:${lang==='zh'?22:21}px">${T.exit[2]}</text>
  <!-- zones -->
  ${AREAS.map(([z,d])=>`<path d="${d}" fill="${ZONE[z].tint}" stroke="${ZONE[z].band}" stroke-width="6"/>`).join('')}
  <path d="M404,384H440M430,374L442,384L430,394" stroke="#2F5FB3" stroke-width="6" fill="none"/>
  </g>
  <g id="booths" stroke="${INK}" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">${ids.map(booth).join('')}</g>
- <g id="zones" stroke="${INK}" stroke-linejoin="round">${AREAS.map(([z,,x,y])=>`<g class="zs" transform="translate(${x} ${y})" data-z="${z}"></g>`).join('')}</g>
+ <g id="zones" stroke="${INK}" stroke-linejoin="round">${AREAS.map(([z,,x,y],k)=>`<g class="zs" transform="translate(${x} ${y})" data-z="${z}" data-k="${k}"></g>`).join('')}</g>
  <g id="route" mask="url(#rv)"><path class="rb"/><path class="rd"/></g>
  <g id="here" transform="translate(${startPoint()})" stroke="${INK}" stroke-linejoin="round" stroke-width="4">
   <ellipse class="pulse" rx="26" ry="10" fill="none" stroke="#E5286B" stroke-width="5"/><ellipse rx="15" ry="6" fill="${INK}" opacity=".35" stroke="none"/>
@@ -153,19 +155,25 @@ function booth(id){const m=MAP[id],b=BOOTHS[id][lang],[k,x,y,s]=m.i;
  const base=m.wc?`<rect class="mat2" x="456" y="363" width="236" height="48" rx="5" fill="#1B3F80"/><rect class="mat" x="456" y="358" width="236" height="48" rx="5" fill="#2F5FB3"/>`:m.c?`<rect class="mat2" x="${m.c[0]}" y="${m.c[1]+6}" width="${m.c[2]}" height="${m.c[3]}" rx="7" fill="#5A1A66" stroke-width="3"/><rect class="mat" x="${m.c[0]}" y="${m.c[1]}" width="${m.c[2]}" height="${m.c[3]}" rx="7" fill="${m.c[4]}"/><rect x="${m.c[0]+7}" y="${m.c[1]+7}" width="${m.c[2]-14}" height="${m.c[3]-14}" rx="4" fill="none" stroke="#fff" stroke-width="2.500" stroke-dasharray="1 8"/>`
   :`<circle class="mat" cx="${m.s[0]}" cy="${m.s[1]}" r="${m.s[2]}" fill="${m.s[3]}"/><circle cx="${m.s[0]}" cy="${m.s[1]}" r="${m.s[2]-7}" fill="none" stroke="#fff" stroke-width="2.500" stroke-dasharray="1 8"/>`;
  const extra=id==='wishing'?`<g transform="translate(1067 184) scale(1.25 1.1)">${ICON.wishcard.replace(/<ellipse[^>]*>/,'').replace(/<path d="M-60,-24V0[^>]*>/,'')}</g>${table(1230,372,72)}`:'';
- return `<g class="booth" id="b-${id}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(b.name)}">${base}${extra}<g transform="translate(${x} ${y}) scale(${s})"><g class="ic">${ICON[k]}</g></g><g class="lab" transform="translate(${m.l})" data-t="${esc(b.label)}" data-f="${m.f||28}" data-c="${m.wc?'none':m.z?ZONE[m.z].band:'#5A1A66'}"></g>
+ return `<g class="booth" id="b-${id}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(b.name)}">${base}${extra}<g transform="translate(${x} ${y}) scale(${s})"><g class="ic">${ICON[k]}</g></g><g class="lab" transform="translate(${m.l})" data-t="${esc(b.label)}" data-f="${m.f||28}" data-w="${m.wc?130:id==='wishing'?290:m.c?m.c[2]+6:148}" data-c="${m.wc?'none':m.z?ZONE[m.z].band:'#5A1A66'}"></g>
  <g class="tap" transform="translate(${m.t})"><circle class="ring" r="23" style="animation-delay:${-(ids.indexOf(id)*.37%2.4)}s"/><circle r="23" fill="#FFD35C"/><g transform="scale(1.12) translate(-1 1)" fill="#fff" stroke-width="2.200">${HAND}</g></g></g>`}
 /* name tags, shaped like the wish tags on the poster tree */
-function tag(g,text,size,fill,left,flip){const L=text.split('\n'),lh=size*1.02;
+function tag(g,text,size,fill,left,flip,max){size=+size;
+ if(max){for(let k=0;k<14;k++){const L=text.split('\n');g.innerHTML=L.map(t=>`<text class="w" style="font-size:${size}px">${esc(t)}</text>`).join('');if(Math.max(...[...g.children].map(t=>t.getComputedTextLength()))+size*.95<=max||size<=13)break;size-=1}}
+ const L=text.split('\n'),lh=size*(lang==='ta'?1.17:1.02);
  g.innerHTML=L.map((t,i)=>`<text class="w" style="font-size:${size}px" y="${(i-(L.length-1)/2)*lh+size*.35}">${esc(t)}</text>`).join('');
  const w=Math.max(...[...g.children].map(t=>t.getComputedTextLength()))+size*.95,h=lh*L.length+size*.45,c=size*.3;
  const x0=left?(flip?-w:0):-w/2; if(left)[...g.children].forEach(t=>t.setAttribute('x',x0+w/2));
  g.insertAdjacentHTML('afterbegin',`<path class="tg" d="M${x0+c},${-h/2}H${x0+w-c}L${x0+w},${-h/2+c}V${h/2-c}L${x0+w-c},${h/2}H${x0+c}L${x0},${h/2-c}V${-h/2+c}Z" fill="${fill}" stroke-width="${fill==='none'?0:3}"/>`)}
-function tags(){document.querySelectorAll('.lab').forEach(g=>tag(g,g.dataset.t,g.dataset.f-(lang==='zh'?1:0),g.dataset.c));
- document.querySelectorAll('.zs').forEach(g=>{const z=ZONE[g.dataset.z];tag(g,SCREEN[lang].zones[g.dataset.z],lang==='zh'?26:21,'#FFFAF3');g.firstElementChild.setAttribute('stroke-width',5);g.firstElementChild.setAttribute('stroke',z.band);g.querySelectorAll('text').forEach(t=>t.style.fill=z.band)});
+function tags(){document.querySelectorAll('.lab').forEach(g=>tag(g,g.dataset.t,g.dataset.f-(lang==='en'||lang==='ms'?0:lang==='ta'?4:1),g.dataset.c,false,false,+g.dataset.w));
+ document.querySelectorAll('.zs').forEach(g=>{const z=ZONE[g.dataset.z];tag(g,SCREEN[lang].zones[g.dataset.z],lang==='zh'?26:21,'#FFFAF3',false,false,ZW[g.dataset.k]);g.firstElementChild.setAttribute('stroke-width',5);g.firstElementChild.setAttribute('stroke',z.band);g.querySelectorAll('text').forEach(t=>t.style.fill=z.band)});
  const h=$('#hl'),f=startPoint()[0]>1690;const up=start==='here'; // on the TV spot the label sits above the pin
- h.setAttribute('transform',up?'translate(0 -126)':`translate(${f?-38:38} -58)`);tag(h,SCREEN[lang].here,34,'#E5286B',!up,f)}
-function whenFonts(){const go=()=>tags();if(document.fonts){Promise.allSettled(['700 24px MapCond','700 24px MapCondSC','900 24px MapSerifSC','400 24px MapDisplay'].map(f=>document.fonts.load(f,'Ag中'))).then(go);document.fonts.ready.then(go)}setTimeout(go,1500);setTimeout(go,5000)}
+ h.setAttribute('transform',up?'translate(0 -126)':`translate(${f?-38:38} -58)`);tag(h,SCREEN[lang].here,34,'#E5286B',!up,f,up?206:260);
+ document.querySelectorAll('#map [data-max]').forEach(t=>{let z=+(t.dataset.s=t.dataset.s||parseFloat(t.style.fontSize));t.style.fontSize=z+'px';while(z>11&&t.getComputedTextLength()>+t.dataset.max){z-=1;t.style.fontSize=z+'px'}})}
+/* fonts for each language load when first needed; measure the labels again once they arrive */
+const SAMPLE={en:'Ag',zh:'Ag中',ms:'Ag',ta:'Agத'};let afterFonts=()=>{};
+function needFonts(all){if(!document.fonts)return;const t=all?'Ag中த':SAMPLE[lang];Promise.allSettled(['700 24px MapCond','700 24px MapCondSC','400 24px MapDisplay','900 24px MapSerifSC','500 24px MapBody','500 24px MapBodySC'].map(f=>document.fonts.load(f,t))).then(()=>{tags();afterFonts()})}
+function whenFonts(){const go=()=>{tags();afterFonts()};if(document.fonts){Promise.allSettled(['700 24px MapCond','700 24px MapCondSC','900 24px MapSerifSC','400 24px MapDisplay'].map(f=>document.fonts.load(f,'Ag中'))).then(go);document.fonts.ready.then(go)}setTimeout(go,1500);setTimeout(go,5000)}
 
 /* ---------- QR codes ---------- */
 /* phone websites in order: Cloudflare (main), then GitHub (backup) */

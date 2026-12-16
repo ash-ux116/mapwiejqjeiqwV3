@@ -29,7 +29,7 @@ h1,h2{margin:0;font-family:MapDisplay,MapSerifSC,serif;font-weight:400;color:var
 #next{margin:20px 16px 0}#next h2{font-size:23px;margin:0 0 10px}
 #chips{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}#chips button{min-height:52px;padding:6px 10px;border:2.5px solid var(--ink);border-radius:5px;box-shadow:0 3px 0 var(--plum);font:700 18px/1.1 MapCond,MapCondSC,sans-serif}
 #list em{font-style:normal;color:#1F6B57;display:block;font-size:15px}
-#card{padding:14px;margin-bottom:24px}
+#card{padding:14px;margin-top:18px;margin-bottom:24px}#all{padding-top:18px}
 #pic{height:170px;border:3px solid var(--ink);border-radius:4px;overflow:hidden}#pic svg{display:block;width:100%;height:100%}
 #zn .chip{font-size:17px;padding:4px 10px;margin-top:14px}#zn:empty,#sub:empty{display:none}#zn:not(:empty)+h2{margin-top:8px!important}
 #sub{margin:0 0 8px;font:700 19px/1.25 MapCond,MapCondSC,sans-serif;color:#6B2A7A;display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}#sub .by{display:inline-flex;align-items:center;gap:6px}#sub img{height:34px}
@@ -41,8 +41,9 @@ h1,h2{margin:0;font-family:MapDisplay,MapSerifSC,serif;font-weight:400;color:var
 #list button{display:grid;grid-template-rows:92px auto;gap:6px;padding:8px 8px 10px;border:3px solid var(--ink);border-radius:6px;box-shadow:0 4px 0 var(--plum);font:700 18px/1.1 MapCond,MapCondSC,sans-serif}#list button[aria-pressed=true]{outline:4px solid var(--hot)}
 #list svg{width:100%;height:92px}#list span{align-self:center}
 #out{margin:28px 16px 0;font-size:16px}#out a{display:inline-flex;align-items:center;margin-top:8px;text-decoration:none;color:inherit}
-#lang{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;width:236px;height:54px;padding:0;display:grid;grid-template-columns:1fr 1fr;background:#FFFAF3;border:3px solid var(--ink);border-radius:8px;box-shadow:0 5px 0 var(--plum);overflow:hidden;font:700 21px/1 MapCond,MapCondSC,sans-serif}
-#lang b{display:grid;place-items:center}#lang b.on{background:var(--hot);color:#fff}#lang b+b{border-left:3px solid var(--ink)}
+#lang{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;width:min(94vw,400px);height:54px;display:grid;grid-template-columns:repeat(4,1fr);background:#FFFAF3;border:3px solid var(--ink);border-radius:8px;box-shadow:0 5px 0 var(--plum);overflow:hidden}
+#lang button{margin:0;padding:0;border:0;background:none;font:700 18px/1 MapCond,MapCondSC,sans-serif}#lang button+button{border-left:3px solid var(--ink)}#lang button.on{background:var(--hot);color:#fff}
+#ai{margin:14px 16px 0;padding:9px 12px;font-size:14px;line-height:1.35;background:#FFFAF3;border:2px solid var(--ink);border-radius:5px}:lang(ta) h2{line-height:1.3}:lang(ta) .bt{font-size:16px;padding:6px 10px}:lang(ta) #say{font-size:17px}:lang(ta) .bt,:lang(ta) #say,:lang(ta) #two button{line-height:1.3}:lang(ta) #two small{font-size:13px}:lang(ta) #two span{font-size:16px}:lang(ta) #list button,:lang(ta) #chips button{font-size:15px;line-height:1.3;overflow-wrap:anywhere}:lang(ta) #card h2{font-size:27px}
 :focus-visible{outline:4px solid #7B3FE4;outline-offset:2px}
 #cal{padding:16px;margin-top:16px}#cal ol{padding-left:20px}#cal textarea{width:100%;height:150px;font:13px/1.4 monospace}#cal button{margin:0 8px 10px 0}
 </style></head><body>
@@ -59,12 +60,13 @@ h1,h2{margin:0;font-family:MapDisplay,MapSerifSC,serif;font-weight:400;color:var
  <section id="mapbox"><p id="sw"></p><div id="scr"><svg id="map" viewBox="8 0 1904 984"></svg></div>
   <div id="tools"><button id="arr" class="bt hot" type="button" hidden></button><button id="zoom" class="bt" type="button"></button></div>
   <div id="next"><h2 id="nh"></h2><div id="chips"></div></div></section>
+ <p id="ai"></p>
  <section id="card" class="box" hidden aria-live="polite"><div id="pic"></div><div id="zn"></div><h2 id="name"></h2><p id="sub"></p><p id="about"></p>
   <div id="fact"><div id="know"></div><p id="ft"></p><div id="src"></div></div></section>
  <section id="all"><h2 id="lh"></h2><div id="list"></div></section>
  <section id="out"><div id="g1"></div><a id="g2" class="bt" href="https://www.google.com/maps/dir/?api=1&amp;destination=Our%20Tampines%20Hub%2C%20Singapore"></a></section>
 </main>
-<button id="lang" type="button"><b data-l="en">English</b><b data-l="zh" lang="zh-Hans">中文</b></button>
+<div id="lang" role="group" aria-label="Language / 语言 / Bahasa / மொழி"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh" lang="zh-Hans">中文</button><button type="button" data-l="ms" lang="ms">Melayu</button><button type="button" data-l="ta" lang="ta">தமிழ்</button></div>
 <script src="settings.js"></script><script src="words.js"></script><script src="map.js"></script>
 <script>
 {
@@ -74,7 +76,7 @@ const scr=$('#scr'), pic=id=>{const m=MAP[id],k=m.p||m.i[0],z={castle:1.02,foosb
 /* address ending: #ketupat-zh (from the TV to a booth), #at-ketupat (I am at this booth), #at-ketupat-to-chess-en (from booth to booth), #pt-900-600-to-chess-en (from a tapped spot), #map-en (from the TV). No ending: ask where they are. */
 let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('visited')||'[]').filter(i=>MAP[i]))}catch(e){}
 const visit=i=>{seen.add(i);try{localStorage.setItem('visited',JSON.stringify([...seen]))}catch(e){}};
-function read(){let h=location.hash.slice(1).toLowerCase();const l=h.match(/-(en|zh)$/);if(l){lang=l[1];h=h.slice(0,-3)}
+function read(){let h=location.hash.slice(1).toLowerCase();const l=h.match(/-(en|zh|ms|ta)$/);if(l){lang=l[1];h=h.slice(0,-3)}
  const m=h.match(/^at-([a-z]+)(?:-to-([a-z]+))?$/);if(m&&MAP[m[1]]){start=m[1];visit(start);open=MAP[m[2]]&&m[2]!==start?m[2]:null}else{const t=h.match(/^pt-(\d+)-(\d+)(?:-to-([a-z]+))?$/);if(t){start=[+t[1],+t[2]];open=MAP[t[3]]?t[3]:null}else{start='here';open=MAP[h]?h:null}}
  gpsOn=false;mode=h?'to':'from';fresh=!h}
 function write(){if(fresh)return;try{history.replaceState(null,'','#'+(MAP[start]?'at-'+start+(open?'-to-'+open:''):Array.isArray(start)&&!gpsOn?'pt-'+start.map(Math.round).join('-')+(open?'-to-'+open:''):open||'map')+'-'+lang)}catch(e){}}
@@ -85,8 +87,8 @@ const sx=x=>(x-8)/1904*$('#map').clientWidth-scr.clientWidth/2;
 /* start at "I am at", then slide along the route to the booth */
 function view(){clearTimeout(view.t);if(whole)return;const n=mark(),s=startPoint();if(open&&n){scr.scrollLeft=sx(s[0]);clearTimeout(view.t);view.t=setTimeout(()=>open&&glide(sx(MAP[open].i[1]),Math.min(2600,900+n)),450)}else glide(sx(open?MAP[open].i[1]:s[0]),500)}
 function ask(){const P=PHONE[lang];$('#say').textContent=note||(mode==='from'?P.tapYou:open?P.ready:P.tapGo);$('#bf').setAttribute('aria-pressed',mode==='from');$('#bt').setAttribute('aria-pressed',mode==='to')}
-function paint(move){const T=SCREEN[lang],P=PHONE[lang];document.documentElement.lang=lang==='zh'?'zh-Hans':'en';
- document.querySelectorAll('#lang b').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));$('#lang').setAttribute('aria-label',lang==='en'?'Change language to Chinese':'切换到英文');
+function paint(move){const T=SCREEN[lang],P=PHONE[lang];document.documentElement.lang=htmlLang(lang);$('#ai').textContent=T.ai;
+ document.querySelectorAll('#lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.setAttribute('aria-pressed',b.dataset.l===lang)});
  $('#bf small').textContent=P.you;$('#bt small').textContent=P.go;$('#bf span').textContent=fresh?P.tapMap:start==='here'?P.big:gpsOn?P.me:Array.isArray(start)?P.spot:BOOTHS[start][lang].name;$('#bt span').textContent=open?BOOTHS[open][lang].name:P.tapMap;
  $('#sw').textContent=P.swipe;$('#sw').hidden=whole;$('#lh').textContent=P.list;$('#zoom').textContent=whole?P.zoom:P.whole;$('#g1').textContent=P.getting;$('#g2').textContent=P.maps;$('#gps').textContent=P.gps;ask();
  $('#card').hidden=!open;if(open){const b=BOOTHS[open][lang];$('#pic').style.background=tint(open);$('#pic').innerHTML=pic(open);$('#zn').innerHTML=zoneChip(open);$('#sub').innerHTML=subLine(open);$('#name').textContent=b.name;$('#about').textContent=b.about;$('#fact').hidden=!b.fact;if(b.fact){$('#know').textContent=T.know;$('#ft').textContent=b.fact;$('#src').textContent=T.source+b.src}}
@@ -95,7 +97,7 @@ function paint(move){const T=SCREEN[lang],P=PHONE[lang];document.documentElement
   $('#chips').innerHTML=l.map(i=>`<button type="button" data-id="${i}" style="background:${tint(i)}">${esc(BOOTHS[i][lang].name)}</button>`).join('')}
  $('#list').innerHTML=GROUPS.map(g=>`<h3 style="background:${ZONE[g]?ZONE[g].band:'#5A1A66'}">${esc(T.zones[g]||P[g])}</h3>`+ids.filter(i=>groupOf(i)===g).map(i=>`<button type="button" data-id="${i}" aria-pressed="${i===open}" style="background:${tint(i)}">${pic(i)}<span>${esc(BOOTHS[i][lang].name)}${seen.has(i)?`<em>✓ ${P.done}</em>`:''}</span></button>`).join('')).join('');
  drawMap();if(gpsOn)$('#here').insertAdjacentHTML('afterbegin',`<circle r="${acc*45}" fill="#7B3FE4" opacity=".16" stroke="none"/>`);
- $('#here').style.display=fresh?'none':'';document.querySelectorAll('.booth').forEach(g=>g.removeAttribute('tabindex'));size();write();if(move)view()}
+ $('#here').style.display=fresh?'none':'';document.querySelectorAll('.booth').forEach(g=>g.removeAttribute('tabindex'));size();write();needFonts();if(move)view()}
 function say(t){note=t||'';ask()}
 function stop(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null}
 /* one tap: first where they are, then where they want to go */
@@ -111,7 +113,7 @@ $('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('#arr').onclick=()=>{stop();gpsOn=false;start=open;visit(start);open=null;mode='to';note='';paint(false);top()};
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mode='to';pick(b.dataset.id);top()}});
 $('#zoom').onclick=()=>{whole=!whole;$('#sw').hidden=whole;$('#zoom').textContent=whole?PHONE[lang].zoom:PHONE[lang].whole;size();if(!whole)view()};
-$('#lang').onclick=()=>{lang=lang==='en'?'zh':'en';note='';paint(false)};
+$('#lang').onclick=e=>{const b=e.target.closest('button');if(b){lang=b.dataset.l;note='';paint(false)}};
 addEventListener('hashchange',()=>{read();paint(true)});let iw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==iw){iw=innerWidth;size();view()}});
 
 /* ---------- GPS (only after it has been set up at the venue) ---------- */
