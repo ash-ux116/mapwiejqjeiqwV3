@@ -3,7 +3,7 @@
 <meta name="claude:search" content="Phone version of an illustrated event booth map in English, Chinese, Malay and Tamil. Visitors choose where they are and which booth they want, and see a dotted walking route, booth details and a list of all booths. Pastel poster look with a flowering tree. Also called a mobile venue map or wayfinding page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#A9E2FA">
-<link rel="stylesheet" href="phone.css"><link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="phone.css?v=7"><link rel="stylesheet" href="map.css?v=7">
 <style>
 html{background:#EFC9E2;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100%;color:var(--ink);font:500 17px/1.45 MapBody,MapBodySC,"PingFang SC","Noto Sans SC",sans-serif;background:linear-gradient(180deg,#A9E2FA 0,#DCD0F0 330px,#F4C3E2 1100px,#F5CDBE 100%);overflow-x:hidden}
@@ -86,7 +86,7 @@ button:active>.act{filter:brightness(1.25)}
 [tabindex="-1"]:focus{outline:none}:focus-visible{outline:4px solid #7B3FE4;outline-offset:2px}
 #cal{padding:16px;margin-top:16px}#cal ol{padding-left:20px}#cal textarea{width:100%;height:150px;font:13px/1.4 monospace}#cal button{margin:0 8px 10px 0}
 </style></head><body>
-<header><img src="top.jpg" alt="Celebrating our roots, shaping our future. 31 December 2026 to 1 January 2027. Our Tampines Hub."><button id="help" type="button"><b aria-hidden="true">?</b><span></span></button></header>
+<header><img src="top.jpg?v=7" alt="Celebrating our roots, shaping our future. 31 December 2026 to 1 January 2027. Our Tampines Hub."><button id="help" type="button"><b aria-hidden="true">?</b><span></span></button></header>
 <main>
  <section id="cal" class="box" hidden></section>
  <section id="trip" class="box">
@@ -107,7 +107,12 @@ button:active>.act{filter:brightness(1.25)}
 <div id="lang" class="langs" role="group" aria-label="Language / 语言 / Bahasa / மொழி"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh" lang="zh-Hans">中文</button><button type="button" data-l="ms" lang="ms">Melayu</button><button type="button" data-l="ta" lang="ta">தமிழ்</button></div>
 <div id="pop" role="dialog" aria-modal="true" aria-labelledby="pn" hidden><div id="sheet"></div></div>
 <div id="guide" role="dialog" aria-modal="true" aria-labelledby="gh" hidden><div id="gin"><div id="gl" class="langs" role="group" aria-label="Language / 语言 / Bahasa / மொழி"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh" lang="zh-Hans">中文</button><button type="button" data-l="ms" lang="ms">Melayu</button><button type="button" data-l="ta" lang="ta">தமிழ்</button></div><h2 id="gh" tabindex="-1"></h2><div id="stage" class="box" aria-hidden="true" style="margin:0"></div><ol id="steps"></ol><div id="gfoot"><button id="gb" class="bt" type="button"></button><span id="pgs" aria-hidden="true"><i></i><i></i></span><button id="gn" class="bt hot" type="button"></button></div></div></div>
-<script src="settings.js"></script><script src="words.js"></script><script src="map.js"></script>
+<script src="settings.js?v=7"></script><script src="words.js?v=7"></script><script src="map.js?v=7"></script>
+<script>
+/* a phone that kept files from an older version: clear them once and open again */
+if(!PHONE.en.take){let again=true;try{again=!sessionStorage.getItem('fresh-start');sessionStorage.setItem('fresh-start','1')}catch(e){again=false}
+ if(again)(self.caches?caches.keys().then(k=>Promise.all(k.filter(x=>/^event-map-\d+$/.test(x)).map(x=>caches.delete(x)))):Promise.resolve()).finally(()=>location.reload())}
+</script>
 <script>
 {
 let whole=false, watch=null, acc=0, gpsOn=false, mode='to', note='', fresh=false, armed=false;
