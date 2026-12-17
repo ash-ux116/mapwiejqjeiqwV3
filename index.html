@@ -3,7 +3,7 @@
 <meta name="claude:search" content="Phone version of an illustrated event booth map in English, Chinese, Malay and Tamil. Visitors choose where they are and which booth they want, and see a dotted walking route, booth details and a list of all booths. Pastel poster look with a flowering tree. Also called a mobile venue map or wayfinding page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#A9E2FA">
-<link rel="stylesheet" href="phone.css?v=8"><link rel="stylesheet" href="map.css?v=8">
+<link rel="stylesheet" href="phone.css?v=9"><link rel="stylesheet" href="map.css?v=9">
 <style>
 html{background:#EFC9E2;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100%;color:var(--ink);font:500 17px/1.45 MapBody,MapBodySC,"PingFang SC","Noto Sans SC",sans-serif;background:linear-gradient(180deg,#A9E2FA 0,#DCD0F0 330px,#F4C3E2 1100px,#F5CDBE 100%);overflow-x:hidden}
@@ -19,7 +19,7 @@ h1,h2{margin:0;font-family:MapDisplay,MapSerifSC,serif;font-weight:400;color:var
 .two>*{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:8px;min-height:92px;padding:7px 8px 0;text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:6px;box-shadow:0 4px 0 var(--plum);font:700 18px/1.1 MapCond,MapCondSC,sans-serif;overflow:hidden;transition:background .2s}
 button:active>.act{filter:brightness(1.25)}
 .two>.wait{background:#FFE08A;outline:3px solid var(--hot)}
-.two svg.pn{width:26px;height:34px;grid-row:1/3;margin-top:2px}.two small{font-size:15px;color:#6B4B7A}.two .nm{margin:1px 0 6px;min-height:2.2em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.two .no{color:#6B4B7A}
+.two svg.pn{width:26px;height:34px;grid-row:1/3;margin-top:2px}.two small{font-size:15px;color:#6B4B7A}.two .nm{margin:1px 0 6px;min-height:2.2em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}.two .no{color:#6B4B7A}
 .act{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:30px;margin:0 -8px;padding:4px 6px;background:var(--plum);color:#fff;font-size:16px;line-height:1.1;text-align:center}
 .act svg{flex:none;width:19px;height:19px}.wait>.act{background:#C71C59}
 #say{margin:10px 2px 2px;font:700 20px/1.2 MapCond,MapCondSC,sans-serif;color:#B3184F}#gps{margin-top:10px;width:100%}
@@ -96,7 +96,7 @@ button:active>.act{filter:brightness(1.25)}
 [tabindex="-1"]:focus{outline:none}:focus-visible{outline:4px solid #7B3FE4;outline-offset:2px}
 #cal{padding:16px;margin-top:16px}#cal ol{padding-left:20px}#cal textarea{width:100%;height:150px;font:13px/1.4 monospace}#cal button{margin:0 8px 10px 0}
 </style></head><body>
-<header><img src="top.jpg?v=8" alt="Celebrating our roots, shaping our future. 31 December 2026 to 1 January 2027. Our Tampines Hub."><button id="help" type="button"><b aria-hidden="true">?</b><span></span></button></header>
+<header><img src="top.jpg?v=9" alt="Celebrating our roots, shaping our future. 31 December 2026 to 1 January 2027. Our Tampines Hub."><button id="help" type="button"><b aria-hidden="true">?</b><span></span></button></header>
 <main>
  <section id="cal" class="box" hidden></section>
  <section id="trip" class="box">
@@ -117,7 +117,7 @@ button:active>.act{filter:brightness(1.25)}
 <div id="lang" class="langs" role="group" aria-label="Language / 语言 / Bahasa / மொழி"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh" lang="zh-Hans">中文</button><button type="button" data-l="ms" lang="ms">Melayu</button><button type="button" data-l="ta" lang="ta">தமிழ்</button></div>
 <div id="pop" role="dialog" aria-modal="true" aria-labelledby="pn" hidden><div id="sheet"></div></div>
 <div id="guide" role="dialog" aria-modal="true" aria-labelledby="gh" hidden><div id="gin"><p id="gtop"></p><div id="gmid"><div id="gl" class="langs" role="group" aria-label="Language / 语言 / Bahasa / மொழி"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh" lang="zh-Hans">中文</button><button type="button" data-l="ms" lang="ms">Melayu</button><button type="button" data-l="ta" lang="ta">தமிழ்</button></div><h2 id="gh" tabindex="-1"></h2><div id="stage"></div><ol id="steps"></ol></div><div id="gfoot"><button id="gb" class="bt" type="button"></button><span id="pgs" aria-hidden="true"><i></i><i></i><i></i></span><button id="gn" class="bt hot" type="button"></button></div></div></div>
-<script src="settings.js?v=8"></script><script src="words.js?v=8"></script><script src="map.js?v=8"></script>
+<script src="settings.js?v=9"></script><script src="words.js?v=9"></script><script src="map.js?v=9"></script>
 <script>
 /* a phone that kept files from an older version: clear them once and open again */
 if(!PHONE.en.g0){let again=true;try{again=!sessionStorage.getItem('fresh-start');sessionStorage.setItem('fresh-start','1')}catch(e){again=false}

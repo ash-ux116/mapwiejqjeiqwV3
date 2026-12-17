@@ -49,46 +49,48 @@ roots:{tint:'#E1F6E5',mat:'#B4E6C0',band:'#1D7348'},
 wishes:{tint:'#DEF3FD',mat:'#AFE1F8',band:'#14639A'},
 bloom:{tint:'#F0E6FE',mat:'#D8C4F9',band:'#6531B4'}};
 const AREAS=[ // where each zone is on the floor, and where its sign hangs
-['heritage','M34,362H334V950H34Z',184,950],['heritage','M1314,264H1634V436H1314Z',1474,437],
-['roots','M446,678H918V950H446Z',682,950],['wishes','M888,270H1292V436H888Z',1090,437],
-['bloom','M712,106H874V374H756V584H450V416H712Z',603,585],['bloom','M1048,678H1712V950H1048Z',1380,950]];
-const ZW=[312,320,470,410,300,640]; // widest each zone sign may be
+['heritage','M130,362H400V868H130Z',265,868],['heritage','M500,436H658V604H500Z',579,606],
+['roots','M500,668H940V888H500Z',720,888],['wishes','M938,270H1300V436H938Z',1119,437],
+['bloom','M734,106H884V590H668V436H734Z',776,591],['bloom','M1060,668H1638V888H1060Z',1349,888]];
+const ZW=[264,168,420,350,206,560]; // widest each zone sign may be
 const PINK='#FBCBDB', A='heritage', R='roots', W='wishes', B='bloom';
 const MAP={
-register:{c:[1738,790,138,150,PINK],i:['register',1801,890,.8],l:[1807,918],t:[1862,800],f:24},
-info:{c:[1738,636,138,132,PINK],i:['info',1807,730,.74],l:[1807,746],t:[1862,646],f:24},
-redeem:{c:[1654,276,222,150,PINK],i:['gift',1756,374,1.05],l:[1765,400],t:[1860,286]},
-toilet:{c:[456,358,236,48,'#2F5FB3'],i:['wc',500,405,.42],l:[590,383],t:[674,368],wc:1},
-panels:{z:A,c:[1330,278,288,136],i:['gallery',1474,374,.98],l:[1474,391],t:[1602,288],f:26},
-castle:{z:A,c:[50,378,268,262],i:['castle',184,570,1.02],l:[184,600],t:[302,388]},
-jenga:{z:A,s:[262,800,66],i:['jenga',262,844,.86],l:[262,886],t:[310,744]},
-five:{z:A,s:[106,800,66],i:['five',105,836,.84],l:[106,886],t:[58,744]},
-badge:{z:R,c:[770,692,135,232],i:['badge',833,842,1],l:[837,886],t:[890,702],f:26},
-glitter:{z:R,c:[460,692,135,232],i:['glitter',527,842,1.06],l:[527,886],t:[580,702],f:26},
-ketupat:{z:R,c:[615,692,135,232],i:['ketupat',682,828,.96],l:[682,874],t:[735,702],f:26},
-wishing:{z:W,c:[902,284,376,130],i:['wishing',1056,357,1],l:[1056,387],t:[1264,294],p:'wishcard'},
-obstacle:{z:B,c:[724,118,138,242],i:['obstacle',793,254,.95],l:[793,308],t:[846,128],f:26},
-soccer:{z:B,c:[462,428,282,136],i:['soccerwide',603,522,.94],l:[603,541],t:[728,438],p:'soccer'},
-xiangqi:{z:B,c:[1062,692,144,232],i:['xiangqi',1134,826,.98],l:[1134,879],t:[1190,702],f:25},
-tree:{z:B,c:[1226,692,144,232],i:['quest',1298,838,1.04],l:[1298,886],t:[1354,702]},
-chess:{z:B,c:[1390,692,144,232],i:['chess',1462,828,.98],l:[1462,879],t:[1518,702],f:25},
-photo:{z:B,c:[1554,692,144,232],i:['photo',1625,842,1.04],l:[1626,886],t:[1682,702],f:26},
-foosball:{c:[912,512,280,126,'#E9E1EF'],i:['foosball',1052,600,.94],l:[1052,620],t:[1176,522]}
+register:{c:[1654,652,136,220,PINK],i:['register',1718,802,.86],l:[1722,836],t:[1774,664],f:24},
+info:{c:[1668,462,122,126,PINK],i:['info',1729,548,.7],l:[1729,564],t:[1776,470],f:22},
+redeem:{c:[1450,276,240,146,PINK],i:['gift',1564,372,1.02],l:[1570,397],t:[1674,286]},
+toilet:{c:[510,358,212,48,'#2F5FB3'],i:['wc',552,405,.42],l:[632,383],t:[706,368],wc:1},
+panels:{z:A,c:[512,448,134,134],i:['gallery',579,506,.44],l:[579,543],t:[634,456],f:22,n:3},
+castle:{z:A,c:[142,376,246,232],i:['castle',265,548,.92],l:[265,572],t:[376,386]},
+jenga:{z:A,s:[330,742,58],i:['jenga',330,782,.76],l:[330,818],t:[374,694],f:25},
+five:{z:A,s:[200,742,58],i:['five',199,772,.76],l:[200,818],t:[156,694],f:25},
+badge:{z:R,c:[800,680,128,192],i:['badge',859,796,.84],l:[864,836],t:[914,690],f:24},
+glitter:{z:R,c:[512,680,128,192],i:['glitter',575,794,.84],l:[576,836],t:[626,690],f:24},
+ketupat:{z:R,c:[656,680,128,192],i:['ketupat',720,782,.8],l:[720,826],t:[770,690],f:24},
+wishing:{z:W,c:[950,284,338,130],i:['wishing',1088,357,.92],l:[1086,387],t:[1274,294],p:'wishcard'},
+obstacle:{z:B,c:[746,118,126,242],i:['obstacle',809,254,.9],l:[809,308],t:[858,128],f:24},
+soccer:{z:B,c:[680,448,192,124],i:['soccerwide',776,519,.6],l:[776,539],t:[858,456],p:'soccer',f:25,n:2},
+chess:{z:B,c:[1072,680,128,192],i:['chess',1135,782,.82],l:[1136,826],t:[1186,690],f:23},
+xiangqi:{z:B,c:[1214,680,128,192],i:['xiangqi',1278,782,.82],l:[1278,826],t:[1328,690],f:23},
+tree:{z:B,c:[1356,680,128,192],i:['quest',1419,792,.86],l:[1420,836],t:[1470,690],f:24},
+photo:{z:B,c:[1498,680,128,192],i:['photo',1561,796,.88],l:[1562,836],t:[1612,690],f:24},
+foosball:{c:[980,498,276,114,'#E9E1EF'],i:['foosball',1118,578,.86],l:[1118,595],t:[1240,508]}
 };
 for(const m of Object.values(MAP)){if(m.z)(m.c||m.s).push(ZONE[m.z].mat)}
 /* groups used on the phone list and for "nearest to you" */
 const GROUPS=[A,R,W,B,'services','more'], groupOf=i=>MAP[i].z||(i==='foosball'?'more':'services');
-const FLOOR='M24,352H700V16H1440V250H1896V956H24Z';
+const FLOOR='M118,352H700V16H1440V250H1802V956H118Z';
+/* open spaces where nobody can walk. The first two sit behind the logo and the QR code on the TV, so only the phone draws them */
+const VOIDS=[[118,16,574,320,1],[1448,16,346,218,1],[938,18,348,50],[130,894,270,54]];
 
 const LANGS=['en','zh','ms','ta'], htmlLang=l=>l==='zh'?'zh-Hans':l;
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 /* ---------- walking paths: points on the floor, and which ones connect ---------- */
-const HERE=[1786,600], Y=490, L=661;
-const N={here:[1786,600],r1:[1700,545],m9:[1668,Y],md:[1626,Y],mc:[1462,Y],mb:[1298,Y],ma:[1134,Y],mw:[1080,Y],mf:[1052,Y],m1:[793,Y],m0:[793,L],
- c0:[391,L],c1:[391,512],ct:[391,384],c2:[362,692],h1:[262,692],h0:[106,692],fe:[983,L],ex:[983,840],fr:[1725,630],
- register:[1725,856],info:[1786,626],redeem:[1668,438],toilet:[440,384],panels:[1462,468],wishing:[1080,468],obstacle:[793,390],soccer:[772,Y],foosball:[1052,505],castle:[340,512],five:[106,722],jenga:[262,722],
- glitter:[527,L],ketupat:[682,L],badge:[837,L],xiangqi:[1134,L],tree:[1298,L],chess:[1462,L],photo:[1626,L]};
-const E='here-r1 r1-m9 here-info here-fr fr-register fr-photo m9-redeem m9-md md-mc mc-panels mc-mb mb-ma ma-mw mw-wishing mw-mf mf-foosball mf-m1 m1-obstacle m1-soccer m1-m0 c0-c1 c1-castle c1-ct ct-toilet c0-c2 c2-h1 h1-h0 h1-jenga h0-five c0-glitter glitter-ketupat ketupat-m0 m0-badge badge-fe fe-ex fe-xiangqi xiangqi-tree tree-chess chess-photo mb-tree mc-chess md-photo'.split(' ').map(e=>e.split('-'));
+const HERE=[1560,612], Y=475, L=646;
+const N={here:HERE,r1:[1410,604],y1:[1410,Y],y2:[1470,449],hw:[1728,447],w0:[1118,Y],g1:[910,Y],g0:[910,L],h2:[1500,L],
+ c0:[450,L],c1:[450,500],ct:[450,384],h1:[330,L],h0:[200,L],fe:[1000,L],ex:[1000,710],ra:[1410,L],
+ register:[1694,634],info:[1650,556],redeem:[1570,447],toilet:[478,384],panels:[579,L-16],lpanels:[579,L],wishing:[1118,466],obstacle:[910,250],soccer:[776,626],foosball:[1118,486],castle:[414,500],five:[200,664],jenga:[330,664],
+ glitter:[576,L+16],lglitter:[576,L],ketupat:[720,L+16],lketupat:[720,L],badge:[864,L+16],lbadge:[864,L],chess:[1136,L+16],lchess:[1136,L],xiangqi:[1278,L+16],lxiangqi:[1278,L],tree:[1420,L+16],ltree:[1420,L],photo:[1562,L+16],lphoto:[1562,L],s0:[776,L]};
+const E='here-r1 here-info here-register here-lphoto here-h2 r1-y1 r1-ra y1-y2 y2-redeem redeem-hw y1-w0 w0-wishing w0-foosball w0-g1 g1-obstacle g1-g0 c0-c1 c1-castle c1-ct ct-toilet c0-h1 h1-h0 h1-jenga h0-five c0-lglitter lglitter-lpanels lpanels-lketupat lketupat-s0 s0-soccer s0-lbadge lbadge-g0 g0-fe fe-ex fe-lchess lchess-lxiangqi lxiangqi-ra ra-ltree ltree-h2 h2-lphoto lphoto-register lglitter-glitter lketupat-ketupat lbadge-badge lchess-chess lxiangqi-xiangqi ltree-tree lphoto-photo lpanels-panels'.split(' ').map(e=>e.split('-'));
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 /* does a straight line between two points cross a booth? */
 const blocked=(a,b)=>{for(let t=0;t<=1;t+=.04){const x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;for(const i of Object.keys(MAP)){const m=MAP[i];if(m.c?x>m.c[0]&&x<m.c[0]+m.c[2]&&y>m.c[1]&&y<m.c[1]+m.c[3]:dist([x,y],m.s)<m.s[2])return true}}return false};
@@ -119,30 +121,35 @@ function drawMap(){
  <defs><pattern id="tile" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M0,0H46V46" fill="none" stroke="#F3E4EC" stroke-width="2"/></pattern>
  <mask id="rv" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="rvp" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round"/></mask></defs>
  <g stroke="${INK}" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
+  ${[[10,352,604],[1802,250,706]].map(([x,y,h],k)=>`<rect x="${x}" y="${y+12}" width="108" height="${h}" rx="10" fill="#5A1A66" stroke="#5A1A66"/><rect x="${x}" y="${y}" width="108" height="${h}" rx="10" fill="${k?'#FCE3F0':'#E9E3F7'}" stroke-width="5"/>`).join('')}
+  ${VOIDS.filter(v=>v[4]&&!$('#tv')).map(hole).join('')}
  <path d="${FLOOR}" transform="translate(0 16)" fill="#5A1A66" stroke="#5A1A66" stroke-width="9"/>
  <path id="floor" d="${FLOOR}" fill="#FFFAF3" stroke="none"/><path d="${FLOOR}" fill="url(#tile)" stroke="none"/>
- <path d="M343,356H440V952H343Z" fill="#F1E8F5" stroke="none"/><path d="M343,358V950M440,358V950" stroke="#B9A2CC" stroke-dasharray="2 11" stroke-width="4"/>
- <text class="n" x="399" y="440" transform="rotate(-90 399 440)" data-max="112" style="font-size:25px">${T.corridor}</text>
- <path d="M704,20H893V96H704ZM1241,20H1436V96H1241Z" fill="#E4F5EA" stroke="none"/><path d="M704,96H893M1241,96H1436" stroke="#B9A2CC" stroke-dasharray="2 11" stroke-width="4"/>
- ${[796,1341].map(x=>`<g transform="translate(${x} 57)"><rect x="-82" y="-22" width="164" height="44" rx="4" fill="#1F7A63" stroke-width="3"/><path d="M-58,10V-9M-66,-2L-58,-10L-50,-2" stroke="#fff" stroke-width="4.500" fill="none"/><text x="14" y="9" class="w" data-max="112" style="font-size:25px">${T.fire}</text></g>`).join('')}
- <path d="${FLOOR}" fill="none" stroke-width="9"/>
- <!-- stage --><g transform="translate(0 -159) scale(1 1.08)">
+ <path d="M406,356H494V952H406Z" fill="#F1E8F5" stroke="none"/><path d="M406,358V950M494,358V950" stroke="#B9A2CC" stroke-dasharray="2 11" stroke-width="4"/>
+ <text class="n" x="459" y="790" transform="rotate(-90 459 790)" data-max="150" style="font-size:25px">${T.corridor}</text>
+ <path d="M704,20H938V96H704ZM1286,20H1436V96H1286Z" fill="#E4F5EA" stroke="none"/><path d="M704,96H938M1286,96H1436" stroke="#B9A2CC" stroke-dasharray="2 11" stroke-width="4"/>
+ ${[[820,1],[1362,.82]].map(([x,k])=>`<g transform="translate(${x} 57) scale(${k})"><rect x="-82" y="-22" width="164" height="44" rx="4" fill="#1F7A63" stroke-width="3"/><path d="M-58,10V-9M-66,-2L-58,-10L-50,-2" stroke="#fff" stroke-width="4.500" fill="none"/><text x="14" y="9" class="w" data-max="112" style="font-size:25px">${T.fire}</text></g>`).join('')}
+ <path d="${FLOOR}" fill="none" stroke-width="9"/><path d="M118,624V676M1802,276V446" stroke="#FFFAF3" stroke-width="11" stroke-linecap="butt"/>
+ <!-- stage --><g transform="translate(45 -62) scale(1 .83)">
  <path d="M893,170H1241V340H893Z" fill="#6B2A7A"/>
  <path d="M893,340H1241L1254,378H880Z" fill="#E0A565"/><path d="M880,378H1254V390H880Z" fill="#B5713F"/>
  <path d="M893,170H941C947,230 930,300 921,340H893ZM1241,170H1193C1187,230 1204,300 1213,340H1241Z" fill="#E5286B"/><path d="M910,172C915,230 908,290 904,338M926,172C931,230 920,290 914,338M1224,172C1219,230 1226,290 1230,338M1208,172C1203,230 1214,290 1220,338" stroke="#B3184F" fill="none"/>
  <path d="M885,160H1249V180C1219,196 1189,196 1158,180C1128,196 1098,196 1067,180C1037,196 1007,196 976,180C946,196 916,196 885,180Z" fill="#FF5B8E"/>
- <text class="n" x="1067" y="368" style="font-size:28px;fill:${INK}">${T.stage}</text></g>
+ </g><text class="n" x="1112" y="245" style="font-size:27px;fill:${INK}">${T.stage}</text>
+  ${VOIDS.filter(v=>!v[4]).map(hole).join('')}
+  <!-- ServiceSG Centre, behind the bottom row --><path d="M500,910H1638V950H500Z" fill="#FBE6D2" stroke-width="3"/><text class="n" x="1345" y="939" data-max="560" style="font-size:25px;fill:${INK}">${T.ssg}</text>
  <!-- ServiceSG exit: greyed out, and marked as NOT an emergency exit -->
- <g stroke="#A9A2B0"><path d="M934,872H1032V956H934Z" fill="#E6E2E9"/><path d="M937,956H1029" stroke="#E6E2E9" stroke-width="10" stroke-linecap="butt"/><rect x="927" y="782" width="112" height="166" rx="5" fill="#E2DEE6"/></g>
+ <g transform="translate(89 -2) scale(.927 .97)"><g stroke="#A9A2B0"><rect x="927" y="782" width="112" height="166" rx="5" fill="#E2DEE6"/></g>
  <g transform="translate(983 819)"><circle r="27" fill="#fff" stroke="none"/><g stroke="#6E6776" stroke-width="5.500" fill="none"><circle cx="5" cy="-14" r="4.500" fill="#6E6776" stroke="none"/><path d="M1,-6L-4,5L5,9L3,18M-4,5L-8,12L-15,12M1,-6L-9,-5L-12,1M2,-5L8,2L14,0"/></g><circle r="27" fill="none" stroke="#C8102E" stroke-width="6.500"/><path d="M-19,-19L19,19" stroke="#C8102E" stroke-width="6.500"/></g>
  <text class="n" x="983" y="870" data-max="104" style="font-size:19px;fill:#5E5767">${T.exit[0]}</text>
  <path d="M927,880H1039V943a5 5 0 0 1 -5,5H932a5 5 0 0 1 -5,-5Z" fill="#C8102E" stroke="none"/>
- <text class="w" x="983" y="908" data-max="102" style="font-size:${lang==='zh'?22:21}px">${T.exit[1]}</text><text class="w" x="983" y="933" data-max="102" style="font-size:${lang==='zh'?22:21}px">${T.exit[2]}</text>
+ <text class="w" x="983" y="908" data-max="102" style="font-size:${lang==='zh'?22:21}px">${T.exit[1]}</text><text class="w" x="983" y="933" data-max="102" style="font-size:${lang==='zh'?22:21}px">${T.exit[2]}</text></g>
  <!-- zones -->
  ${AREAS.map(([z,d])=>`<path d="${d}" fill="${ZONE[z].tint}" stroke="${ZONE[z].band}" stroke-width="6"/>`).join('')}
- <path d="M404,384H440M430,374L442,384L430,394" stroke="#2F5FB3" stroke-width="6" fill="none"/>
- </g>
- <g id="booths" stroke="${INK}" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">${ids.map(booth).join('')}</g>
+ <path d="M462,384H498M488,374L500,384L488,394" stroke="#2F5FB3" stroke-width="6" fill="none"/>
+  ${[['arena',64,556,-1],['hawker',1856,316,1]].map(([k,x,y,d])=>`<g transform="translate(${x} ${y})">${T[k].map((t,i)=>`<text class="n" y="${i*30}" data-max="98" style="font-size:25px;fill:${INK}">${esc(t)}</text>`).join('')}<path transform="translate(0 ${T[k].length*30+4}) scale(${d} 1)" d="M-32,0H30M14,-15L32,0L14,15" fill="none" stroke="#6531B4" stroke-width="8"/></g>`).join('')}
+  </g>
+  <g id="booths" stroke="${INK}" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">${ids.map(booth).join('')}</g>
  <g id="zones" stroke="${INK}" stroke-linejoin="round">${AREAS.map(([z,,x,y],k)=>`<g class="zs" transform="translate(${x} ${y})" data-z="${z}" data-k="${k}"></g>`).join('')}</g>
  <g id="route" mask="url(#rv)"><path class="rb"/><path class="rd"/></g>
  <g id="here" transform="translate(${startPoint()})" stroke="${INK}" stroke-linejoin="round" stroke-width="4">
@@ -151,11 +158,15 @@ function drawMap(){
   <g id="hl"></g></g>`;
  tags(); mark(true);
 }
+/* a void: an opening in the floor */
+function hole([x,y,w,h]){return`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#A79CB8" stroke-width="3"/><path d="M${x+8},${y+8}H${x+w-8}" stroke="#7F7395" stroke-width="5" opacity=".6"/><text class="w" x="${x+w/2}" y="${y+h/2+9}" data-max="${w-30}" style="font-size:${h>100?34:25}px;fill:${INK}">${esc(SCREEN[lang].empty)}</text></g>`}
+/* a zone sign on two lines, for the narrow spot */
+const twoLines=t=>{if(!t.includes(' '))return t.slice(0,4)+'\n'+t.slice(4);const w=t.split(' ');let b=t,n=99;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),c=w.slice(i).join(' '),l=Math.max(a.length,c.length);if(l<n){n=l;b=a+'\n'+c}}return b};
 function booth(id){const m=MAP[id],b=BOOTHS[id][lang],[k,x,y,s]=m.i;
- const base=m.wc?`<rect class="mat2" x="456" y="363" width="236" height="48" rx="5" fill="#1B3F80"/><rect class="mat" x="456" y="358" width="236" height="48" rx="5" fill="#2F5FB3"/>`:m.c?`<rect class="mat2" x="${m.c[0]}" y="${m.c[1]+6}" width="${m.c[2]}" height="${m.c[3]}" rx="7" fill="#5A1A66" stroke-width="3"/><rect class="mat" x="${m.c[0]}" y="${m.c[1]}" width="${m.c[2]}" height="${m.c[3]}" rx="7" fill="${m.c[4]}"/><rect x="${m.c[0]+7}" y="${m.c[1]+7}" width="${m.c[2]-14}" height="${m.c[3]-14}" rx="4" fill="none" stroke="#fff" stroke-width="2.500" stroke-dasharray="1 8"/>`
+ const base=m.wc?`<rect class="mat2" x="510" y="363" width="212" height="48" rx="5" fill="#1B3F80"/><rect class="mat" x="510" y="358" width="212" height="48" rx="5" fill="#2F5FB3"/>`:m.c?`<rect class="mat2" x="${m.c[0]}" y="${m.c[1]+6}" width="${m.c[2]}" height="${m.c[3]}" rx="7" fill="#5A1A66" stroke-width="3"/><rect class="mat" x="${m.c[0]}" y="${m.c[1]}" width="${m.c[2]}" height="${m.c[3]}" rx="7" fill="${m.c[4]}"/><rect x="${m.c[0]+7}" y="${m.c[1]+7}" width="${m.c[2]-14}" height="${m.c[3]-14}" rx="4" fill="none" stroke="#fff" stroke-width="2.500" stroke-dasharray="1 8"/>`
   :`<circle class="mat" cx="${m.s[0]}" cy="${m.s[1]}" r="${m.s[2]}" fill="${m.s[3]}"/><circle cx="${m.s[0]}" cy="${m.s[1]}" r="${m.s[2]-7}" fill="none" stroke="#fff" stroke-width="2.500" stroke-dasharray="1 8"/>`;
- const extra=id==='wishing'?`<g transform="translate(1067 184) scale(1.25 1.1)">${ICON.wishcard.replace(/<ellipse[^>]*>/,'').replace(/<path d="M-60,-24V0[^>]*>/,'')}</g>${table(1230,372,72)}`:'';
- return `<g class="booth" id="b-${id}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(b.name)}">${base}${extra}<g transform="translate(${x} ${y}) scale(${s})"><g class="ic">${ICON[k]}</g></g><g class="lab" transform="translate(${m.l})" data-t="${esc(b.label)}" data-f="${m.f||28}" data-w="${m.wc?130:id==='wishing'?290:m.c?m.c[2]+6:148}" data-c="${m.wc?'none':m.z?ZONE[m.z].band:'#5A1A66'}"></g>
+ const extra=id==='wishing'?`<g transform="translate(1112 190) scale(1.2 .88)">${ICON.wishcard.replace(/<ellipse[^>]*>/,'').replace(/<path d="M-60,-24V0[^>]*>/,'')}</g>${table(1240,372,66)}`:'';
+ return `<g class="booth" id="b-${id}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(b.name)}">${base}${extra}<g transform="translate(${x} ${y}) scale(${s})"><g class="ic">${ICON[k]}</g></g><g class="lab" transform="translate(${m.l})" data-t="${esc(m.n?b.label.split(' ').length>=m.n+1&&m.n>2?b.label.replace(' ','\n').replace(/ (?=\S+ \S+$)/,'\n'):twoLines(b.label):b.label)}" data-f="${m.f||28}" data-w="${m.wc?112:id==='wishing'?250:m.c?m.c[2]+6:128}" data-c="${m.wc?'none':m.z?ZONE[m.z].band:'#5A1A66'}"></g>
  <g class="tap" transform="translate(${m.t})"><circle class="ring" r="23" style="animation-delay:${-(ids.indexOf(id)*.37%2.4)}s"/><circle r="23" fill="#FFD35C"/><g transform="scale(1.12) translate(-1 1)" fill="#fff" stroke-width="2.200">${HAND}</g></g></g>`}
 /* name tags, shaped like the wish tags on the poster tree */
 function tag(g,text,size,fill,left,flip,max){size=+size;
@@ -166,8 +177,8 @@ function tag(g,text,size,fill,left,flip,max){size=+size;
  const x0=left?(flip?-w:0):-w/2; if(left)[...g.children].forEach(t=>t.setAttribute('x',x0+w/2));
  g.insertAdjacentHTML('afterbegin',`<path class="tg" d="M${x0+c},${-h/2}H${x0+w-c}L${x0+w},${-h/2+c}V${h/2-c}L${x0+w-c},${h/2}H${x0+c}L${x0},${h/2-c}V${-h/2+c}Z" fill="${fill}" stroke-width="${fill==='none'?0:3}"/>`)}
 function tags(){document.querySelectorAll('.lab').forEach(g=>tag(g,g.dataset.t,g.dataset.f-(lang==='en'||lang==='ms'?0:lang==='ta'?4:1),g.dataset.c,false,false,+g.dataset.w));
- document.querySelectorAll('.zs').forEach(g=>{const z=ZONE[g.dataset.z];tag(g,SCREEN[lang].zones[g.dataset.z],lang==='zh'?26:21,'#FFFAF3',false,false,ZW[g.dataset.k]);g.firstElementChild.setAttribute('stroke-width',5);g.firstElementChild.setAttribute('stroke',z.band);g.querySelectorAll('text').forEach(t=>t.style.fill=z.band)});
- const h=$('#hl'),f=startPoint()[0]>1690;const up=start==='here'; // on the TV spot the label sits above the pin
+ document.querySelectorAll('.zs').forEach(g=>{const z=ZONE[g.dataset.z],t=SCREEN[lang].zones[g.dataset.z],two=g.dataset.k==='1';tag(g,two?twoLines(t):t,two?(lang==='zh'?22:18):lang==='zh'?26:21,'#FFFAF3',false,false,ZW[g.dataset.k]);g.firstElementChild.setAttribute('stroke-width',5);g.firstElementChild.setAttribute('stroke',z.band);g.querySelectorAll('text').forEach(t=>t.style.fill=z.band)});
+ const h=$('#hl'),f=startPoint()[0]>1540;const up=start==='here'; // on the TV spot the label sits above the pin
  h.setAttribute('transform',up?'translate(0 -126)':`translate(${f?-38:38} -58)`);tag(h,SCREEN[lang].here,34,'#E5286B',!up,f,up?206:260);
  document.querySelectorAll('#map [data-max]').forEach(t=>{let z=+(t.dataset.s=t.dataset.s||parseFloat(t.style.fontSize));t.style.fontSize=z+'px';while(z>11&&t.getComputedTextLength()>+t.dataset.max){z-=1;t.style.fontSize=z+'px'}})}
 /* fonts for each language load when first needed; measure the labels again once they arrive */
